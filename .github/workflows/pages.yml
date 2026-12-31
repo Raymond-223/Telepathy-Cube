@@ -1,0 +1,67 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    name: Build & Deploy Portfolio Site
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install twin_studio runtime dependencies
+        run: npm ci --prefix showcases/twin_studio
+
+      - name: Assemble static site
+        run: |
+          mkdir -p _site/twin_studio/node_modules/three _site/interior_showcase _site/evt/cad
+          cp showcases/index.html _site/index.html
+
+          # Interactive WebGL2 Digital Twin Studio (with local three.js ESM runtime)
+          cp -r showcases/twin_studio/index.html showcases/twin_studio/styles.css showcases/twin_studio/assets showcases/twin_studio/js _site/twin_studio/
+          cp -r showcases/twin_studio/node_modules/three/build _site/twin_studio/node_modules/three/
+          mkdir -p _site/twin_studio/node_modules/three/examples
+          cp -r showcases/twin_studio/node_modules/three/examples/jsm _site/twin_studio/node_modules/three/examples/
+
+          # Cycles showcase (rewrite localhost link to deployed twin_studio)
+          cp -r showcases/photoreal_showcase _site/photoreal_showcase
+          sed -i 's|http://127.0.0.1:4173/index.html|../twin_studio/index.html|g' _site/photoreal_showcase/index.html
+          sed -i 's|http://127.0.0.1:4176/index.html|../index.html#interior-3dgs|g' _site/photoreal_showcase/index.html
+
+          # Studio renders, 3DGS previews (no .ply/.splat), and EVT CAD renders
+          cp -r showcases/product_renders _site/product_renders
+          cp -r showcases/interior_showcase/previews _site/interior_showcase/previews
+          cp -r evt/cad/renders _site/evt/cad/renders
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

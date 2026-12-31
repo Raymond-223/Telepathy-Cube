@@ -1,0 +1,84 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  consistency-and-evt-audit:
+    name: Consistency & EVT Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install numpy
+        run: python -m pip install --upgrade pip numpy
+
+      - name: Run cross-module consistency check
+        run: python evt/verification/check_repo_consistency.py
+
+      - name: Run independent EVT STL/BOM/DFM audit
+        run: python evt/verification/audit_evt.py
+
+  cpp-core-and-tests:
+    name: C++20 Core, Unit Tests & Headless Sim
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends cmake ninja-build g++
+
+      - name: Configure
+        run: >
+          cmake -S . -B build -G Ninja
+          -DCMAKE_BUILD_TYPE=Release
+          -DTELEPATHY_BUILD_TESTS=ON
+          -DTELEPATHY_BUILD_SIM=ON
+          -DTELEPATHY_SIM_WITH_SDL=OFF
+
+      - name: Build
+        run: cmake --build build --parallel
+
+      - name: Run unit tests
+        run: ctest --test-dir build --output-on-failure
+
+      - name: Check pet_core ESP_PLATFORM / no-exceptions / no-RTTI compile
+        run: |
+          g++ -std=gnu++20 -DESP_PLATFORM -fno-exceptions -fno-rtti -Wall -Wextra -fsyntax-only \
+            -I libs/hal_contract/include -I libs/pet_core/include -I libs/pet_core/src \
+            libs/pet_core/src/gfx/blitter_sw.cpp libs/pet_core/src/engine/pet_engine.cpp
+
+  esp32s3-firmware:
+    name: ESP32-S3 Firmware Build (ESP-IDF)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build ESP32-S3 firmware skeleton
+        uses: espressif/esp-idf-ci-action@v1
+        with:
+          esp_idf_version: v5.4
+          target: esp32s3
+          path: apps/firmware_esp32s3
+          command: idf.py build

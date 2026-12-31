@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Telepathy-Cube（灵犀魔方）· 作品集与工程闭环展厅</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='4' width='24' height='24' rx='6' fill='%23161a22' stroke='%23f0b86c' stroke-width='2'/%3E%3Ccircle cx='12' cy='15' r='2.5' fill='%23fff5dc'/%3E%3Ccircle cx='20' cy='15' r='2.5' fill='%23fff5dc'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --surface: #12161f;
+      --surface-2: #171c27;
+      --line: rgba(255, 255, 255, 0.09);
+      --text: #f3f5f8;
+      --muted: rgba(218, 226, 238, 0.68);
+      --amber: #f4b767;
+      --cyan: #5eead4;
+      --green: #34d399;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 20% 0%, rgba(244, 183, 103, 0.07), transparent 42%),
+                  radial-gradient(circle at 85% 15%, rgba(94, 234, 212, 0.06), transparent 36%),
+                  var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.6;
+      padding: 40px 24px 72px;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; }
+    .hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px; align-items: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 12px; color: var(--amber);
+      padding: 4px 12px; border-radius: 999px;
+      border: 1px solid rgba(244, 183, 103, 0.35);
+      background: rgba(244, 183, 103, 0.1);
+      margin-bottom: 14px;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
+    h1 { font-size: clamp(28px, 4vw, 42px); font-weight: 700; letter-spacing: -0.4px; line-height: 1.18; }
+    .lead { margin-top: 12px; color: var(--muted); font-size: 15px; max-width: 560px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+    a.btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      text-decoration: none; font-size: 14px; font-weight: 600;
+      padding: 10px 18px; border-radius: 10px; transition: transform .15s ease, border-color .15s ease;
+    }
+    a.btn:hover { transform: translateY(-1px); }
+    a.btn-primary { background: var(--amber); color: #111318; }
+    a.btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--line); }
+    a.btn-secondary:hover { border-color: rgba(244, 183, 103, 0.5); }
+    .hero-media {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 16px; overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .hero-media img { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; }
+    .hero-media .cap { padding: 10px 14px; font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; }
+    .kpis {
+      margin-top: 32px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px;
+    }
+    .kpi {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 12px; padding: 14px 16px;
+    }
+    .kpi-v { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; color: #fff; }
+    .kpi-k { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    section { margin-top: 48px; }
+    .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+    h2 { font-size: 20px; font-weight: 600; }
+    .sec-note { font-size: 12.5px; color: var(--muted); }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 12px; overflow: hidden;
+    }
+    .card img { width: 100%; display: block; aspect-ratio: 16/10; object-fit: cover; background: #0f1218; }
+    .card.sq img { aspect-ratio: 1/1; }
+    .card .cap { padding: 10px 14px; font-size: 12.5px; color: var(--muted); }
+    .card strong { color: var(--text); font-weight: 600; }
+    footer {
+      margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
+      font-size: 12.5px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    }
+    footer a { color: var(--amber); text-decoration: none; }
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <div class="eyebrow"><span class="dot"></span>EVT 数字闭环 · Route A · ESP32-S3</div>
+        <h1>Telepathy-Cube<br/>灵犀魔方</h1>
+        <p class="lead">哑光炭灰圆角机身、上静下动 2 轴微底座、底部 Halo 桌面光晕与零堆 C++20 情绪引擎。集工业设计、严格水密 EVT 工程包、WebGL2 数字孪生与 InteriorGS 3DGS 实景拆解于一体。</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="./twin_studio/index.html">启动交互式 3D 数字孪生 →</a>
+          <a class="btn btn-secondary" href="./photoreal_showcase/index.html">Cycles 短片展厅</a>
+          <a class="btn btn-secondary" href="https://github.com/Raymond-223/Telepathy-Cube" target="_blank" rel="noopener">GitHub 仓库</a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="./photoreal_showcase/telepathy_cube_demo.gif" alt="Telepathy-Cube 动画演示" />
+        <div class="cap"><span>Blender 5.0.1 Cycles ·《苏醒》</span><span>2 轴平滑运镜 · Halo 桌面漫射</span></div>
+      </div>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><div class="kpi-v">430.0 g</div><div class="kpi-k">桌面总高 120.0 mm · 纯平 4 mm 304 SS</div></div>
+      <div class="kpi"><div class="kpi-v">1.74 N</div><div class="kpi-k">@90 mm 防倾覆 · +22° 最坏 CG</div></div>
+      <div class="kpi"><div class="kpi-v">10 / 10</div><div class="kpi-k">STL 严格水密 · 0 干涉 · 11/11 RSS PASS</div></div>
+      <div class="kpi"><div class="kpi-v">466×466</div><div class="kpi-k">1.75" CO5300 圆屏 · SPI2 40 MHz</div></div>
+      <div class="kpi"><div class="kpi-v">4.546 V</div><div class="kpi-k">TPS259531 供电链 · min_R 7.21 mm</div></div>
+      <div class="kpi"><div class="kpi-v">¥451 / 台</div><div class="kpi-k">MP 10k 未税（34 行 BOM · EVT ¥1,607）</div></div>
+    </div>
+
+    <section id="interior-3dgs">
+      <div class="sec-head">
+        <h2>实景 3DGS 数字孪生（InteriorGS）</h2>
+        <span class="sec-note">38 件 CAD PBR 模型 1:1 置入 <code>spatialverse/InteriorGS</code>（受控 <code>.ply</code>/<code>.splat</code> 未随库分发）</span>
+      </div>
+      <div class="grid-2">
+        <div class="card sq"><img src="./interior_showcase/previews/01_living_day.jpg" alt="3DGS 日景" /><div class="cap"><strong>客厅木质茶几 · 日景</strong>（557k SH3 3DGS · 60 FPS）</div></div>
+        <div class="card sq"><img src="./interior_showcase/previews/02_exploded_38parts.jpg" alt="3DGS 38 件爆炸拆解" /><div class="cap"><strong>38 件结构爆炸拆解</strong>（1:1 真比例实时展开）</div></div>
+        <div class="card sq"><img src="./interior_showcase/previews/03_living_night.jpg" alt="3DGS 夜景" /><div class="cap"><strong>夜间关灯模式</strong>（Spark recolor + 极光入梦 + Halo）</div></div>
+        <div class="card sq"><img src="./interior_showcase/previews/04_dollhouse_semantic.jpg" alt="3DGS 去顶鸟瞰" /><div class="cap"><strong>去顶户型鸟瞰与语义框</strong>（405k 3DGS Dollhouse · 54 FPS）</div></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <h2>影棚渲染与 EVT 工程图纸</h2>
+        <span class="sec-note">Blender Cycles 静帧与 10 件水密 CAD 结构验证</span>
+      </div>
+      <div class="grid-3">
+        <div class="card"><img src="./product_renders/01_hero_studio.jpg" alt="影棚主视觉" /><div class="cap"><strong>影棚主视觉</strong></div></div>
+        <div class="card"><img src="./product_renders/02_cutaway_dfm.jpg" alt="DFM 剖面" /><div class="cap"><strong>内部堆叠剖视</strong></div></div>
+        <div class="card"><img src="./product_renders/03_exploded_engineering.jpg" alt="工程爆炸图" /><div class="cap"><strong>工程爆炸渲染</strong></div></div>
+        <div class="card"><img src="./evt/cad/renders/01_cutaway_side.jpg" alt="EVT 侧剖" /><div class="cap"><strong>EVT 侧剖与线束通道</strong></div></div>
+        <div class="card"><img src="./evt/cad/renders/03_exploded_dfa.jpg" alt="EVT 10 件 DFA 爆炸" /><div class="cap"><strong>EVT 10 件水密 DFA 拆解</strong></div></div>
+        <div class="card"><img src="./evt/cad/renders/04_hero_proportion.jpg" alt="EVT 整机比例" /><div class="cap"><strong>EVT 整机比例验证</strong></div></div>
+      </div>
+    </section>
+
+    <footer>
+      <span>Telepathy-Cube · Route A EVT 数字闭环（未开钢模，待供应商图纸与 7 天台架实测）</span>
+      <span><a href="https://github.com/Raymond-223/Telepathy-Cube" target="_blank" rel="noopener">Source on GitHub</a></span>
+    </footer>
+  </div>
+</body>
+</html>

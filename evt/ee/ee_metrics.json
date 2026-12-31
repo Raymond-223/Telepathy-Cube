@@ -1,0 +1,1215 @@
+{
+  "platform": "Telepathy-Cube Route A (ESP32-S3-WROOM-1-N16R8)",
+  "revision": "",
+  "assumed_geometry_mm": {
+    "cube": [
+      72.0,
+      72.0,
+      58.0
+    ],
+    "base_d": 82.0,
+    "base_h": 34.0,
+    "head_bot_z": 46.8,
+    "total_height_shell": 118.8,
+    "total_height_desktop_with_foot_ring": 120.0,
+    "pitch_pivot_rear_offset_mm": 8.0,
+    "pitch_pivot_z_mm": 46.8,
+    "pitch_soft_max_deg": 22.0,
+    "neck_clearance_mm": 12.8,
+    "steel_plate_od_mm": 81.6,
+    "steel_plate_t": 4.0,
+    "foot_ring_r_mm": [
+      37.0,
+      40.8
+    ],
+    "foot_ring_t_mm": 1.2,
+    "ring_pcb_id_od_mm": [
+      46.0,
+      76.4
+    ],
+    "acrylic_id_od_mm": [
+      56.0,
+      81.2
+    ],
+    "usbc_center_z_mm": 12.6,
+    "harness_len_mm": 200
+  },
+  "ring_pcb_geometry_check": {
+    "radial_width_mm": 15.2,
+    "led_circle_r_mm": 34.4,
+    "led_pitch_16pcs_mm": 13.51,
+    "led_angles_deg": [
+      0.0,
+      26.0,
+      45.0,
+      67.5,
+      90.0,
+      112.5,
+      146.0,
+      157.5,
+      180.0,
+      202.5,
+      225.0,
+      244.0,
+      270.0,
+      292.5,
+      315.0,
+      337.5
+    ],
+    "led_min_max_arc_spacing_mm": [
+      6.9,
+      20.11
+    ],
+    "fastener_center_radius_mm": 34.0,
+    "fastener_angles_deg": [
+      15.0,
+      135.0,
+      255.0
+    ],
+    "fastener_clearance_d_mm": 6.8,
+    "fastener_copper_keepout_d_mm": 7.4,
+    "sk6812_mini_e_body_mm": [
+      3.2,
+      2.8,
+      1.78
+    ],
+    "sk6812_pcb_cutout_mm": [
+      3.4,
+      3.0
+    ],
+    "protrusion_below_1p6_pcb_mm": 0.18,
+    "clearance_above_acrylic_1mm_gap_mm": 0.82,
+    "usbc_top_mount_center_z_mm": 12.55
+  },
+  "gpio_audit": {
+    "total_numbered": 49,
+    "non_existent": [
+      22,
+      23,
+      24,
+      25
+    ],
+    "internal_flash_26_32": [
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32
+    ],
+    "internal_octal_psram_33_37": [
+      33,
+      34,
+      35,
+      36,
+      37
+    ],
+    "physical_module_pads": 33,
+    "usb_reserved": [
+      19,
+      20
+    ],
+    "uart0_debug": [
+      43,
+      44
+    ],
+    "strapping_caution": [
+      0,
+      3,
+      45,
+      46
+    ],
+    "clean_gpios_total": 25,
+    "clean_gpios_used": 24,
+    "clean_gpios_spare": 1,
+    "i2c0_7bit_addresses_hex": {
+      "BH1750FVI (ADDR=GND)": "0x23",
+      "CAP1203 (fixed)": "0x28",
+      "VL53L5CX (7-bit; 8-bit wr=0x52)": "0x29",
+      "CST9217 (primary 1.75in round)": "0x5a",
+      "ICM-42688-P (AD0=GND)": "0x68"
+    },
+    "i2c0_alt_ft3168_hex": "0x38",
+    "conflicts": []
+  },
+  "power_budget": {
+    "scenarios": {
+      "Deep_Sleep_Off": {
+        "desc": "假关机/定时熄屏深睡 (LED全断或仅MCU RTC+静态漏电; 功放SD=0, 舵机卸力, ToF LP)",
+        "i_3v3_load_ma": 0.21,
+        "i_5v_buck_in_ma": 0.36,
+        "i_5v_total_ma": 32.86,
+        "power_5v_w": 0.164,
+        "margin_vs_5v3a_pct": 98.9,
+        "margin_vs_5v2a_pct": 98.4
+      },
+      "Sleep_Dream_Static": {
+        "desc": "睡眠/梦境静音 (暗UI极光微亮, 舵机卸力静音, 功放shutdown, Halo呼吸低亮, ToF 1Hz)",
+        "i_3v3_load_ma": 51.1,
+        "i_5v_buck_in_ma": 37.97,
+        "i_5v_total_ma": 120.98,
+        "power_5v_w": 0.605,
+        "margin_vs_5v3a_pct": 96.0,
+        "margin_vs_5v2a_pct": 94.0
+      },
+      "Typical_Idle_Companion": {
+        "desc": "典型桌面陪伴待机 (466x466暗底奶油眼, ToF 5Hz巡视, Halo柔和暖光, 无声音, 舵机微动保持)",
+        "i_3v3_load_ma": 111.3,
+        "i_5v_buck_in_ma": 82.12,
+        "i_5v_total_ma": 349.52,
+        "power_5v_w": 1.748,
+        "margin_vs_5v3a_pct": 88.3,
+        "margin_vs_5v2a_pct": 82.5
+      },
+      "Active_Interaction": {
+        "desc": "活跃交互 (摸头笑眼+拟声嘟嘟叫+柔光Halo+双轴跟随动作)",
+        "i_3v3_load_ma": 191.4,
+        "i_5v_buck_in_ma": 140.86,
+        "i_5v_total_ma": 1130.86,
+        "power_5v_w": 5.654,
+        "margin_vs_5v3a_pct": 62.3,
+        "margin_vs_5v2a_pct": 43.5
+      },
+      "Peak_Normal_Dynamic": {
+        "desc": "常规峰值 (全白瞬闪+BLE/WiFi OTA短时TX+1W喇叭满幅+450mA光环满载+双舵机高速加速)",
+        "i_3v3_load_ma": 441.5,
+        "i_5v_buck_in_ma": 324.27,
+        "i_5v_total_ma": 2264.27,
+        "power_5v_w": 11.321,
+        "margin_vs_5v3a_pct": 24.5,
+        "margin_vs_5v2a_pct": -13.2
+      },
+      "Fault_Dual_Stall": {
+        "desc": "极端故障堵转(无限流): 双STS3032同时堵转@5.0V + 全白屏 + WiFi TX + 450mA光环 + 喇叭满幅",
+        "i_3v3_load_ma": 441.5,
+        "i_5v_buck_in_ma": 324.27,
+        "i_5v_total_ma": 3264.27,
+        "power_5v_w": 16.321,
+        "margin_vs_5v3a_pct": -8.8,
+        "margin_vs_5v2a_pct": -63.2
+      },
+      "Fault_Dual_Stall_Throttled": {
+        "desc": "固件联动限流保护后堵转(推荐): 检测到舵机>500mA即压低Halo≤100mA/音频减半/禁WiFi TX/屏降至50%",
+        "i_3v3_load_ma": 138.4,
+        "i_5v_buck_in_ma": 101.99,
+        "i_5v_total_ma": 2321.99,
+        "power_5v_w": 11.61,
+        "margin_vs_5v3a_pct": 22.6,
+        "margin_vs_5v2a_pct": -16.1
+      },
+      "Fault_Dual_Stall_6V_Ref": {
+        "desc": "参考警示: 若误用6V电源双堵转(非5V基准,仅对照手册1.2A×2)",
+        "i_3v3_load_ma": 441.5,
+        "i_5v_buck_in_ma": 324.27,
+        "i_5v_total_ma": 3764.27,
+        "power_5v_w": 18.821,
+        "margin_vs_5v3a_pct": -25.5,
+        "margin_vs_5v2a_pct": -88.2
+      },
+      "Deep_Sleep_With_PMOS_Cut": {
+        "desc": "加P-MOS切断Halo(16mA)与舵机(16mA)后的深度休眠",
+        "i_3v3_load_ma": 0.22,
+        "i_5v_buck_in_ma": 0.36,
+        "i_5v_total_ma": 0.86,
+        "power_5v_w": 0.0043,
+        "margin_vs_5v3a_pct": 100.0,
+        "margin_vs_5v2a_pct": 100.0
+      }
+    },
+    "electricity": {
+      "daily_profile": "10h陪伴待机 + 2h活跃交互 + 12h睡眠极光",
+      "dc_avg_w": 1.502,
+      "ac_avg_w_est": 1.767,
+      "kwh_year_typical": 15.48,
+      "cost_year_cny_060": 9.29,
+      "cost_year_cny_085": 13.16,
+      "kwh_year_standby_no_pmos": 2.05,
+      "cost_standby_no_pmos_cny_060": 1.23,
+      "kwh_year_standby_pmos": 0.075,
+      "kwh_year_24x7_active": 58.27,
+      "cost_24x7_active_cny_060": 34.96
+    },
+    "voltage_drop_and_caps": {
+      "r_cable_1p2m_20awg_rt_ohm": 0.08,
+      "r_cable_kelvin_spec_max_ohm": 0.095,
+      "r_usbc_conn_ohm": 0.025,
+      "r_efuse_tps259531_ohm": 0.034,
+      "efuse_r_ilm_ohm_1pct": 604.0,
+      "efuse_i_lim_a": 3.35,
+      "r_pcb_ohm": 0.02,
+      "r_common_base_ohm": 0.159,
+      "r_harness_200mm_26awg_rt_ohm": 0.049,
+      "r_jst_ph_pair_init_ohm": 0.02,
+      "r_jst_ph_pair_aged_ohm": 0.04,
+      "r_head_init_ohm": 0.069,
+      "r_total_head_init_ohm": 0.228,
+      "i_head_peak_a": 1.364,
+      "i_head_stall_a": 1.864,
+      "i_head_throttled_a": 1.272,
+      "drop_peak_normal_v": 0.454,
+      "v_head_at_peak_normal_v": 4.546,
+      "v_head_at_peak_normal_aged_jst_v": 4.519,
+      "v_head_at_throttled_stall_v": 4.543,
+      "drop_dual_stall_v": 0.648,
+      "v_head_at_dual_stall_v": 4.352,
+      "buck_vin_margin_peak_v": 0.946,
+      "buck_vin_margin_stall_v": 0.752,
+      "head_4p5v_at_peak_normal_pass": true,
+      "head_4p5v_at_peak_aged_jst_pass": true,
+      "head_4p5v_at_throttled_stall_pass": true,
+      "buck_input_above_3p6v_at_stall": true,
+      "legacy_v32_comparison": {
+        "v_head_peak_old_v": 4.27,
+        "v_head_stall_old_v": 3.96,
+        "old_drop_peak_v": 0.73
+      },
+      "buck_3v3_ripple_mvpp": 1.8,
+      "bulk_cap_droop_200us": {
+        "100uF_MLCC_only": {
+          "cap_uF": 100,
+          "esr_ohm": 0.01,
+          "droop_v_200us": 3.216
+        },
+        "470uF_electrolytic": {
+          "cap_uF": 470,
+          "esr_ohm": 0.12,
+          "droop_v_200us": 0.873
+        },
+        "1000uF_lowESR_poly": {
+          "cap_uF": 1000,
+          "esr_ohm": 0.025,
+          "droop_v_200us": 0.36
+        },
+        "2x470uF_lowESR+44uF_MLCC": {
+          "cap_uF": 984,
+          "esr_ohm": 0.035,
+          "droop_v_200us": 0.381
+        },
+        "2x680uF_poly+44uF_MLCC": {
+          "cap_uF": 1404,
+          "esr_ohm": 0.018,
+          "droop_v_200us": 0.257
+        }
+      },
+      "harness_od_check": {
+        "thinwall_robotics_silicone_26_1p2_30_0p8": {
+          "mp_4core_2x26_2x30_est_mm": [
+            2.4,
+            2.8
+          ],
+          "evt_6core_2x26_4x30_est_mm": [
+            3.02,
+            3.4
+          ],
+          "fits_slot_5p8mm": true,
+          "fits_cad_cable_d_3p6mm": true
+        },
+        "std_hobby_silicone_26_1p5_30_1p2_forbidden": {
+          "mp_4core_2x26_2x30_diamond_mm": [
+            3.0,
+            3.44
+          ],
+          "evt_6core_2x26_4x30_est_mm": 4.21,
+          "fits_cad_cable_d_3p6mm": false,
+          "note": "采购严禁普通厚壁航模线，必锁薄壁机器人线!"
+        },
+        "connector_upgrade": "JST-GH 1.25mm 仅 1.0A/pin (30mΩ) 不合规；已升级 JST-PH 2.0mm (2.0A/pin, 10mΩ初始/20mΩ老化) 或 MP 4芯用 JST-GH 6P 双针并联5V/GND"
+      }
+    }
+  },
+  "thermal_budget": {
+    "a_cube_eff_cm2": 254.5,
+    "a_base_eff_cm2": 153.2,
+    "a_eff_total_cm2": 407.6,
+    "h_head_w_m2k": 8.0,
+    "h_base_w_m2k": 8.5,
+    "cases": {
+      "Tamb_25C": {
+        "Typical_Idle": {
+          "total_W": 1.75,
+          "head_W": 0.84,
+          "base_W": 0.91,
+          "head_surf_C": 29.1,
+          "head_internal_air_C": 32.9,
+          "base_surf_C": 32.0,
+          "base_internal_air_C": 34.5,
+          "tj_esp32_s3_C": 42.9,
+          "tj_buck_C": 36.9,
+          "tj_amp_C": 38.9,
+          "safe_abs_plastic_65C": true,
+          "safe_s3_85C": true,
+          "safe_touch_48C": true
+        },
+        "Continuous_Heavy_NoWiFi": {
+          "total_W": 4.09,
+          "head_W": 2.0,
+          "base_W": 2.09,
+          "head_surf_C": 34.8,
+          "head_internal_air_C": 43.8,
+          "base_surf_C": 41.1,
+          "base_internal_air_C": 46.9,
+          "tj_esp32_s3_C": 53.8,
+          "tj_buck_C": 47.8,
+          "tj_amp_C": 49.8,
+          "safe_abs_plastic_65C": true,
+          "safe_s3_85C": true,
+          "safe_touch_48C": true
+        },
+        "Active_Interaction": {
+          "total_W": 5.65,
+          "head_W": 3.15,
+          "base_W": 2.5,
+          "head_surf_C": 40.5,
+          "head_internal_air_C": 54.7,
+          "base_surf_C": 44.2,
+          "base_internal_air_C": 51.2,
+          "tj_esp32_s3_C": 64.7,
+          "tj_buck_C": 58.7,
+          "tj_amp_C": 60.7,
+          "safe_abs_plastic_65C": true,
+          "safe_s3_85C": true,
+          "safe_touch_48C": true
+        },
+        "Peak_Normal_11p3W_1s_Only": {
+          "total_W": 11.32,
+          "head_W": 6.62,
+          "base_W": 4.7,
+          "head_surf_C": 57.5,
+          "head_internal_air_C": 87.3,
+          "base_surf_C": 61.1,
+          "base_internal_air_C": 74.3,
+          "tj_esp32_s3_C": 115.3,
+          "tj_buck_C": 97.3,
+          "tj_amp_C": 99.3,
+          "safe_abs_plastic_65C": false,
+          "safe_s3_85C": false,
+          "safe_touch_48C": false
+        },
+        "Continuous_3W_Ref": {
+          "total_W": 3.0,
+          "head_W": 1.8,
+          "base_W": 1.2,
+          "head_surf_C": 33.8,
+          "head_internal_air_C": 41.9,
+          "base_surf_C": 34.2,
+          "base_internal_air_C": 37.6,
+          "tj_esp32_s3_C": 51.9,
+          "tj_buck_C": 45.9,
+          "tj_amp_C": 47.9,
+          "safe_abs_plastic_65C": true,
+          "safe_s3_85C": true,
+          "safe_touch_48C": true
+        },
+        "Continuous_4p5W_Ref": {
+          "total_W": 4.5,
+          "head_W": 2.7,
+          "base_W": 1.8,
+          "head_surf_C": 38.3,
+          "head_internal_air_C": 50.4,
+          "base_surf_C": 38.8,
+          "base_internal_air_C": 43.9,
+          "tj_esp32_s3_C": 62.4,
+          "tj_buck_C": 54.4,
+          "tj_amp_C": 56.4,
+          "safe_abs_plastic_65C": true,
+          "safe_s3_85C": true,
+          "safe_touch_48C": true
+        }
+      },
+      "Tamb_35C": {
+        "Typical_Idle": {
+          "total_W": 1.75,
+          "head_W": 0.84,
+          "base_W": 0.91,
+          "head_surf_C": 39.1,
+          "head_internal_air_C": 42.9,
+          "base_surf_C": 42.0,
+          "base_internal_air_C": 44.5,
+          "tj_esp32_s3_C": 52.9,
+          "tj_buck_C": 46.9,
+          "tj_amp_C": 48.9,
+          "safe_abs_plastic_65C": true,
+          "safe_s3_85C": true,
+          "safe_touch_48C": true
+        },
+        "Continuous_Heavy_NoWiFi": {
+          "total_W": 4.09,
+          "head_W": 2.0,
+          "base_W": 2.09,
+          "head_surf_C": 44.8,
+          "head_internal_air_C": 53.8,
+          "base_surf_C": 51.1,
+          "base_internal_air_C": 56.9,
+          "tj_esp32_s3_C": 63.8,
+          "tj_buck_C": 57.8,
+          "tj_amp_C": 59.8,
+          "safe_abs_plastic_65C": true,
+          "safe_s3_85C": true,
+          "safe_touch_48C": false
+        },
+        "Active_Interaction": {
+          "total_W": 5.65,
+          "head_W": 3.15,
+          "base_W": 2.5,
+          "head_surf_C": 50.5,
+          "head_internal_air_C": 64.7,
+          "base_surf_C": 54.2,
+          "base_internal_air_C": 61.2,
+          "tj_esp32_s3_C": 74.7,
+          "tj_buck_C": 68.7,
+          "tj_amp_C": 70.7,
+          "safe_abs_plastic_65C": true,
+          "safe_s3_85C": true,
+          "safe_touch_48C": false
+        },
+        "Peak_Normal_11p3W_1s_Only": {
+          "total_W": 11.32,
+          "head_W": 6.62,
+          "base_W": 4.7,
+          "head_surf_C": 67.5,
+          "head_internal_air_C": 97.3,
+          "base_surf_C": 71.1,
+          "base_internal_air_C": 84.3,
+          "tj_esp32_s3_C": 125.3,
+          "tj_buck_C": 107.3,
+          "tj_amp_C": 109.3,
+          "safe_abs_plastic_65C": false,
+          "safe_s3_85C": false,
+          "safe_touch_48C": false
+        },
+        "Continuous_3W_Ref": {
+          "total_W": 3.0,
+          "head_W": 1.8,
+          "base_W": 1.2,
+          "head_surf_C": 43.8,
+          "head_internal_air_C": 51.9,
+          "base_surf_C": 44.2,
+          "base_internal_air_C": 47.6,
+          "tj_esp32_s3_C": 61.9,
+          "tj_buck_C": 55.9,
+          "tj_amp_C": 57.9,
+          "safe_abs_plastic_65C": true,
+          "safe_s3_85C": true,
+          "safe_touch_48C": true
+        },
+        "Continuous_4p5W_Ref": {
+          "total_W": 4.5,
+          "head_W": 2.7,
+          "base_W": 1.8,
+          "head_surf_C": 48.3,
+          "head_internal_air_C": 60.4,
+          "base_surf_C": 48.8,
+          "base_internal_air_C": 53.9,
+          "tj_esp32_s3_C": 72.4,
+          "tj_buck_C": 64.4,
+          "tj_amp_C": 66.4,
+          "safe_abs_plastic_65C": true,
+          "safe_s3_85C": true,
+          "safe_touch_48C": false
+        }
+      }
+    }
+  },
+  "optics_an5856": {
+    "tx_rx_pitch_mm": 4.0,
+    "glass_n": 1.51,
+    "v33_mini_subboard_mm": [
+      14.0,
+      6.2,
+      1.0
+    ],
+    "v33_poron_gasket_mm": {
+      "outer": [
+        10.2,
+        5.2
+      ],
+      "free_h": 2.2,
+      "compressed_h": 1.9,
+      "divider_wall": 0.8,
+      "nominal_air_gap": 0.4
+    },
+    "apertures": [
+      {
+        "air_gap_mm": 0.2,
+        "glass_t_mm": 0.8,
+        "h_tot_mm": 1.0,
+        "tx_rect_norefrac_mm": [
+          2.4,
+          2.53
+        ],
+        "rx_rect_norefrac_mm": [
+          2.04,
+          2.17
+        ],
+        "tx_circ_d_norefrac_mm": 3.49,
+        "rx_circ_d_norefrac_mm": 2.98,
+        "dual_sep_bridge_norefrac_mm": 1.78,
+        "merged_open_norefrac_with_1mm_tol_mm": [
+          7.22,
+          3.53
+        ],
+        "tx_rect_snell_n151_mm": [
+          2.05,
+          2.12
+        ],
+        "rx_rect_snell_n151_mm": [
+          1.69,
+          1.76
+        ],
+        "dual_sep_bridge_snell_mm": 2.13,
+        "merged_open_snell_with_1mm_tol_mm": [
+          6.87,
+          3.12
+        ],
+        "foam_barrier_required": true
+      },
+      {
+        "air_gap_mm": 0.2,
+        "glass_t_mm": 1.0,
+        "h_tot_mm": 1.2,
+        "tx_rect_norefrac_mm": [
+          2.63,
+          2.79
+        ],
+        "rx_rect_norefrac_mm": [
+          2.27,
+          2.43
+        ],
+        "tx_circ_d_norefrac_mm": 3.83,
+        "rx_circ_d_norefrac_mm": 3.33,
+        "dual_sep_bridge_norefrac_mm": 1.55,
+        "merged_open_norefrac_with_1mm_tol_mm": [
+          7.45,
+          3.79
+        ],
+        "tx_rect_snell_n151_mm": [
+          2.18,
+          2.28
+        ],
+        "rx_rect_snell_n151_mm": [
+          1.82,
+          1.92
+        ],
+        "dual_sep_bridge_snell_mm": 2.0,
+        "merged_open_snell_with_1mm_tol_mm": [
+          7.0,
+          3.28
+        ],
+        "foam_barrier_required": true
+      },
+      {
+        "air_gap_mm": 0.2,
+        "glass_t_mm": 1.2,
+        "h_tot_mm": 1.4,
+        "tx_rect_norefrac_mm": [
+          2.86,
+          3.04
+        ],
+        "rx_rect_norefrac_mm": [
+          2.5,
+          2.68
+        ],
+        "tx_circ_d_norefrac_mm": 4.18,
+        "rx_circ_d_norefrac_mm": 3.67,
+        "dual_sep_bridge_norefrac_mm": 1.32,
+        "merged_open_norefrac_with_1mm_tol_mm": [
+          7.68,
+          4.04
+        ],
+        "tx_rect_snell_n151_mm": [
+          2.32,
+          2.43
+        ],
+        "rx_rect_snell_n151_mm": [
+          1.96,
+          2.07
+        ],
+        "dual_sep_bridge_snell_mm": 1.86,
+        "merged_open_snell_with_1mm_tol_mm": [
+          7.14,
+          3.43
+        ],
+        "foam_barrier_required": true
+      },
+      {
+        "air_gap_mm": 0.4,
+        "glass_t_mm": 0.8,
+        "h_tot_mm": 1.2,
+        "tx_rect_norefrac_mm": [
+          2.63,
+          2.79
+        ],
+        "rx_rect_norefrac_mm": [
+          2.27,
+          2.43
+        ],
+        "tx_circ_d_norefrac_mm": 3.83,
+        "rx_circ_d_norefrac_mm": 3.33,
+        "dual_sep_bridge_norefrac_mm": 1.55,
+        "merged_open_norefrac_with_1mm_tol_mm": [
+          7.45,
+          3.79
+        ],
+        "tx_rect_snell_n151_mm": [
+          2.27,
+          2.38
+        ],
+        "rx_rect_snell_n151_mm": [
+          1.91,
+          2.02
+        ],
+        "dual_sep_bridge_snell_mm": 1.91,
+        "merged_open_snell_with_1mm_tol_mm": [
+          7.09,
+          3.38
+        ],
+        "foam_barrier_required": true
+      },
+      {
+        "air_gap_mm": 0.4,
+        "glass_t_mm": 1.0,
+        "h_tot_mm": 1.4,
+        "tx_rect_norefrac_mm": [
+          2.86,
+          3.04
+        ],
+        "rx_rect_norefrac_mm": [
+          2.5,
+          2.68
+        ],
+        "tx_circ_d_norefrac_mm": 4.18,
+        "rx_circ_d_norefrac_mm": 3.67,
+        "dual_sep_bridge_norefrac_mm": 1.32,
+        "merged_open_norefrac_with_1mm_tol_mm": [
+          7.68,
+          4.04
+        ],
+        "tx_rect_snell_n151_mm": [
+          2.41,
+          2.53
+        ],
+        "rx_rect_snell_n151_mm": [
+          2.05,
+          2.17
+        ],
+        "dual_sep_bridge_snell_mm": 1.77,
+        "merged_open_snell_with_1mm_tol_mm": [
+          7.23,
+          3.53
+        ],
+        "foam_barrier_required": true
+      },
+      {
+        "air_gap_mm": 0.4,
+        "glass_t_mm": 1.2,
+        "h_tot_mm": 1.6,
+        "tx_rect_norefrac_mm": [
+          3.09,
+          3.3
+        ],
+        "rx_rect_norefrac_mm": [
+          2.73,
+          2.94
+        ],
+        "tx_circ_d_norefrac_mm": 4.52,
+        "rx_circ_d_norefrac_mm": 4.01,
+        "dual_sep_bridge_norefrac_mm": 1.09,
+        "merged_open_norefrac_with_1mm_tol_mm": [
+          7.91,
+          4.3
+        ],
+        "tx_rect_snell_n151_mm": [
+          2.55,
+          2.68
+        ],
+        "rx_rect_snell_n151_mm": [
+          2.19,
+          2.32
+        ],
+        "dual_sep_bridge_snell_mm": 1.63,
+        "merged_open_snell_with_1mm_tol_mm": [
+          7.37,
+          3.68
+        ],
+        "foam_barrier_required": true
+      },
+      {
+        "air_gap_mm": 0.7,
+        "glass_t_mm": 0.8,
+        "h_tot_mm": 1.5,
+        "tx_rect_norefrac_mm": [
+          2.97,
+          3.17
+        ],
+        "rx_rect_norefrac_mm": [
+          2.61,
+          2.81
+        ],
+        "tx_circ_d_norefrac_mm": 4.35,
+        "rx_circ_d_norefrac_mm": 3.84,
+        "dual_sep_bridge_norefrac_mm": 1.21,
+        "merged_open_norefrac_with_1mm_tol_mm": [
+          7.79,
+          4.17
+        ],
+        "tx_rect_snell_n151_mm": [
+          2.62,
+          2.76
+        ],
+        "rx_rect_snell_n151_mm": [
+          2.26,
+          2.4
+        ],
+        "dual_sep_bridge_snell_mm": 1.56,
+        "merged_open_snell_with_1mm_tol_mm": [
+          7.44,
+          3.76
+        ],
+        "foam_barrier_required": true
+      },
+      {
+        "air_gap_mm": 0.7,
+        "glass_t_mm": 1.0,
+        "h_tot_mm": 1.7,
+        "tx_rect_norefrac_mm": [
+          3.2,
+          3.43
+        ],
+        "rx_rect_norefrac_mm": [
+          2.84,
+          3.07
+        ],
+        "tx_circ_d_norefrac_mm": 4.69,
+        "rx_circ_d_norefrac_mm": 4.18,
+        "dual_sep_bridge_norefrac_mm": 0.98,
+        "merged_open_norefrac_with_1mm_tol_mm": [
+          8.02,
+          4.43
+        ],
+        "tx_rect_snell_n151_mm": [
+          2.76,
+          2.91
+        ],
+        "rx_rect_snell_n151_mm": [
+          2.4,
+          2.55
+        ],
+        "dual_sep_bridge_snell_mm": 1.42,
+        "merged_open_snell_with_1mm_tol_mm": [
+          7.58,
+          3.91
+        ],
+        "foam_barrier_required": true
+      },
+      {
+        "air_gap_mm": 0.7,
+        "glass_t_mm": 1.2,
+        "h_tot_mm": 1.9,
+        "tx_rect_norefrac_mm": [
+          3.43,
+          3.68
+        ],
+        "rx_rect_norefrac_mm": [
+          3.07,
+          3.32
+        ],
+        "tx_circ_d_norefrac_mm": 5.03,
+        "rx_circ_d_norefrac_mm": 4.52,
+        "dual_sep_bridge_norefrac_mm": 0.75,
+        "merged_open_norefrac_with_1mm_tol_mm": [
+          8.25,
+          4.68
+        ],
+        "tx_rect_snell_n151_mm": [
+          2.9,
+          3.07
+        ],
+        "rx_rect_snell_n151_mm": [
+          2.54,
+          2.71
+        ],
+        "dual_sep_bridge_snell_mm": 1.28,
+        "merged_open_snell_with_1mm_tol_mm": [
+          7.72,
+          4.07
+        ],
+        "foam_barrier_required": true
+      },
+      {
+        "air_gap_mm": 1.0,
+        "glass_t_mm": 0.8,
+        "h_tot_mm": 1.8,
+        "tx_rect_norefrac_mm": [
+          3.32,
+          3.55
+        ],
+        "rx_rect_norefrac_mm": [
+          2.96,
+          3.19
+        ],
+        "tx_circ_d_norefrac_mm": 4.86,
+        "rx_circ_d_norefrac_mm": 4.35,
+        "dual_sep_bridge_norefrac_mm": 0.86,
+        "merged_open_norefrac_with_1mm_tol_mm": [
+          8.14,
+          4.55
+        ],
+        "tx_rect_snell_n151_mm": [
+          2.96,
+          3.14
+        ],
+        "rx_rect_snell_n151_mm": [
+          2.6,
+          2.78
+        ],
+        "dual_sep_bridge_snell_mm": 1.22,
+        "merged_open_snell_with_1mm_tol_mm": [
+          7.78,
+          4.14
+        ],
+        "foam_barrier_required": true
+      },
+      {
+        "air_gap_mm": 1.0,
+        "glass_t_mm": 1.0,
+        "h_tot_mm": 2.0,
+        "tx_rect_norefrac_mm": [
+          3.55,
+          3.81
+        ],
+        "rx_rect_norefrac_mm": [
+          3.19,
+          3.45
+        ],
+        "tx_circ_d_norefrac_mm": 5.2,
+        "rx_circ_d_norefrac_mm": 4.69,
+        "dual_sep_bridge_norefrac_mm": 0.63,
+        "merged_open_norefrac_with_1mm_tol_mm": [
+          8.37,
+          4.81
+        ],
+        "tx_rect_snell_n151_mm": [
+          3.1,
+          3.3
+        ],
+        "rx_rect_snell_n151_mm": [
+          2.74,
+          2.94
+        ],
+        "dual_sep_bridge_snell_mm": 1.08,
+        "merged_open_snell_with_1mm_tol_mm": [
+          7.92,
+          4.3
+        ],
+        "foam_barrier_required": true
+      },
+      {
+        "air_gap_mm": 1.0,
+        "glass_t_mm": 1.2,
+        "h_tot_mm": 2.2,
+        "tx_rect_norefrac_mm": [
+          3.77,
+          4.06
+        ],
+        "rx_rect_norefrac_mm": [
+          3.41,
+          3.7
+        ],
+        "tx_circ_d_norefrac_mm": 5.55,
+        "rx_circ_d_norefrac_mm": 5.04,
+        "dual_sep_bridge_norefrac_mm": 0.41,
+        "merged_open_norefrac_with_1mm_tol_mm": [
+          8.59,
+          5.06
+        ],
+        "tx_rect_snell_n151_mm": [
+          3.24,
+          3.45
+        ],
+        "rx_rect_snell_n151_mm": [
+          2.88,
+          3.09
+        ],
+        "dual_sep_bridge_snell_mm": 0.94,
+        "merged_open_snell_with_1mm_tol_mm": [
+          8.06,
+          4.45
+        ],
+        "foam_barrier_required": true
+      }
+    ],
+    "fov_45x45": [
+      {
+        "dist_m": 0.4,
+        "span_m": 0.33,
+        "zone_cm": 4.1
+      },
+      {
+        "dist_m": 0.6,
+        "span_m": 0.5,
+        "zone_cm": 6.2
+      },
+      {
+        "dist_m": 0.8,
+        "span_m": 0.66,
+        "zone_cm": 8.3
+      },
+      {
+        "dist_m": 1.0,
+        "span_m": 0.83,
+        "zone_cm": 10.4
+      },
+      {
+        "dist_m": 1.5,
+        "span_m": 1.24,
+        "zone_cm": 15.5
+      },
+      {
+        "dist_m": 2.0,
+        "span_m": 1.66,
+        "zone_cm": 20.7
+      },
+      {
+        "dist_m": 3.0,
+        "span_m": 2.49,
+        "zone_cm": 31.1
+      }
+    ]
+  },
+  "acoustics_and_usb_si": {
+    "speaker_8ohm_1w": {
+      "max_rated_w": 1.0,
+      "amp_max_w_at_5v": 1.75,
+      "safe_soft_clipped_w": 0.9,
+      "spl_0p1m_db": 97.5,
+      "spl_0p3m_db": 88.0,
+      "spl_0p5m_db": 83.5,
+      "spl_1p0m_db": 77.5,
+      "snr_vs_sts3032_55dba_0p3m_db": 33.0
+    },
+    "speaker_4ohm_2w": {
+      "max_rated_w": 2.0,
+      "amp_max_w_at_5v": 3.2,
+      "safe_soft_clipped_w": 1.8,
+      "spl_0p1m_db": 102.5,
+      "spl_0p3m_db": 93.0,
+      "spl_0p5m_db": 88.6,
+      "spl_1p0m_db": 82.5,
+      "snr_vs_sts3032_55dba_0p3m_db": 38.0
+    },
+    "cavity_net_vol_cc_est": 2.09,
+    "sts3032_dist_atten_0p3_to_1m_db": 10.5,
+    "sts3032_est_1m_dba_range": [
+      39.5,
+      54.5
+    ],
+    "usb_full_speed_si": {
+      "bit_time_ns": 83.3,
+      "harness_len_mm": 200,
+      "eps_r_silicone": 3.0,
+      "t_pd_ns": 1.15,
+      "ratio_vs_tr_4ns_pct": 28.9,
+      "ratio_vs_tr_12ns_pct": 9.6,
+      "ratio_vs_tr_20ns_pct": 5.8,
+      "v33_policy": "MP 正式砍掉 USB D+/D- 退回 4 芯纯供电线束（彻底消除 EMI/串扰）; EVT 保留 6 芯局域双绞验证"
+    }
+  },
+  "bom_summary": {
+    "line_count": 34,
+    "categories_cny": {
+      "Mainboard_IC": {
+        "evt": 38.0,
+        "mp1k": 28.0,
+        "mp10k": 23.0
+      },
+      "Display": {
+        "evt": 145.0,
+        "mp1k": 95.0,
+        "mp10k": 72.0
+      },
+      "Sensor": {
+        "evt": 108.0,
+        "mp1k": 47.8,
+        "mp10k": 36.6
+      },
+      "Audio": {
+        "evt": 32.5,
+        "mp1k": 18.0,
+        "mp10k": 13.5
+      },
+      "Power_Main": {
+        "evt": 9.5,
+        "mp1k": 5.0,
+        "mp10k": 3.5
+      },
+      "Interface_Main": {
+        "evt": 5.5,
+        "mp1k": 2.5,
+        "mp10k": 1.7
+      },
+      "Passives_Main": {
+        "evt": 16.5,
+        "mp1k": 7.8,
+        "mp10k": 5.7
+      },
+      "Base_Ring_Elec": {
+        "evt": 27.3,
+        "mp1k": 12.72,
+        "mp10k": 8.4
+      },
+      "Actuator": {
+        "evt": 240.0,
+        "mp1k": 170.0,
+        "mp10k": 140.0
+      },
+      "Harness": {
+        "evt": 22.0,
+        "mp1k": 5.5,
+        "mp10k": 4.0
+      },
+      "Touch_Pad": {
+        "evt": 4.0,
+        "mp1k": 1.2,
+        "mp10k": 0.8
+      },
+      "Accessory": {
+        "evt": 20.0,
+        "mp1k": 9.0,
+        "mp10k": 6.8
+      },
+      "PCB_PCBA": {
+        "evt": 260.0,
+        "mp1k": 23.8,
+        "mp10k": 15.2
+      },
+      "Mechanical": {
+        "evt": 295.0,
+        "mp1k": 49.4,
+        "mp10k": 34.3
+      },
+      "Tooling_Amort": {
+        "evt": 0.0,
+        "mp1k": 180.0,
+        "mp10k": 18.0
+      },
+      "Optics_Glass": {
+        "evt": 118.0,
+        "mp1k": 27.8,
+        "mp10k": 17.0
+      },
+      "Pack_Labor": {
+        "evt": 147.0,
+        "mp1k": 44.5,
+        "mp10k": 29.5
+      }
+    },
+    "summary": {
+      "evt": {
+        "subtotal_ex_yield_cny": 1488.3,
+        "yield_bearing_base_excl_tooling_cny": 1488.3,
+        "tooling_amort_cny": 0.0,
+        "yield_rate_pct": 8.0,
+        "yield_loss_cny": 119.06,
+        "excl_tooling_ex_tax_cny": 1607.36,
+        "total_ex_tax_cny": 1607.36,
+        "vat_13pct_cny": 208.96,
+        "total_inc_tax_cny": 1816.32,
+        "total_ex_tax_usd_ref_7p25": 221.7
+      },
+      "mp1k": {
+        "subtotal_ex_yield_cny": 728.02,
+        "yield_bearing_base_excl_tooling_cny": 548.02,
+        "tooling_amort_cny": 180.0,
+        "yield_rate_pct": 6.0,
+        "yield_loss_cny": 32.88,
+        "excl_tooling_ex_tax_cny": 580.9,
+        "total_ex_tax_cny": 760.9,
+        "vat_13pct_cny": 98.92,
+        "total_inc_tax_cny": 859.82,
+        "total_ex_tax_usd_ref_7p25": 104.95
+      },
+      "mp10k": {
+        "subtotal_ex_yield_cny": 430.0,
+        "yield_bearing_base_excl_tooling_cny": 412.0,
+        "tooling_amort_cny": 18.0,
+        "yield_rate_pct": 5.0,
+        "yield_loss_cny": 20.6,
+        "excl_tooling_ex_tax_cny": 432.6,
+        "total_ex_tax_cny": 450.6,
+        "vat_13pct_cny": 58.58,
+        "total_inc_tax_cny": 509.18,
+        "total_ex_tax_usd_ref_7p25": 62.15
+      },
+      "mp1k_excl_tooling_ex_tax_cny": 580.9,
+      "mp10k_excl_tooling_ex_tax_cny": 432.6,
+      "evt_3pcs_total_ex_tax_cny": 4822.08,
+      "evt_3pcs_total_inc_tax_cny": 5448.96
+    },
+    "nre_reconciliation_cny": {
+      "low": 205000,
+      "mid": 315000,
+      "high": 460000,
+      "items": [
+        {
+          "item": "外观/结构注塑模具",
+          "low": 95000,
+          "mid": 145000,
+          "high": 210000
+        },
+        {
+          "item": "PMMA 光学导光环模具",
+          "low": 35000,
+          "mid": 55000,
+          "high": 80000
+        },
+        {
+          "item": "4mm 304不锈钢底板治具/校平冲压模",
+          "low": 3000,
+          "mid": 15000,
+          "high": 35000
+        },
+        {
+          "item": "定制 IR/AR 镀膜盖板玻璃网版 NRE",
+          "low": 6000,
+          "mid": 12000,
+          "high": 22000
+        },
+        {
+          "item": "硅胶防滑环/双腔隔光泡棉模压与刀模",
+          "low": 5000,
+          "mid": 9000,
+          "high": 15000
+        },
+        {
+          "item": "彩盒/内托包装刀模",
+          "low": 4000,
+          "mid": 7000,
+          "high": 12000
+        },
+        {
+          "item": "产线装配/热熔压装/ToF标定/EOL测试治具",
+          "low": 15000,
+          "mid": 22000,
+          "high": 30000
+        },
+        {
+          "item": "合规预扫与认证费(SRRC沿用+FCC15B+CE+RoHS)",
+          "low": 42000,
+          "mid": 50000,
+          "high": 56000
+        }
+      ]
+    },
+    "optional_5v3a_adapter_cny": {
+      "evt": 40.0,
+      "mp1k": 22.0,
+      "mp10k": 18.0
+    },
+    "optional_ns4168_amp_saving_cny": {
+      "mp1k": 9.0,
+      "mp10k": 7.5
+    },
+    "optional_soft_mold_1k_saving_cny": 100.0
+  }
+}

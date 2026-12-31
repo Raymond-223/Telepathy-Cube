@@ -1,0 +1,9 @@
+{
+  "name": "telepathy-cube-interior-showcase",
+  "private": true,
+  "description": "Telepathy-Cube 38-part PBR GLB inside an InteriorGS 3DGS apartment showcase",
+  "dependencies": {
+    "@sparkjsdev/spark": "^2.4.0",
+    "three": "^0.180.0"
+  }
+}

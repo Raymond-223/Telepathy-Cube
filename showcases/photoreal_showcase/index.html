@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>Telepathy-Cube · 照片级 Cycles 实拍大片与短片展厅</title>
+  <style>
+    :root { --bg:#0c0e12; --card:#141820; --line:rgba(255,255,255,0.10); --txt:#f1f4f8; --mut:rgba(220,228,240,0.68); --amb:#f5b44c; --cyn:#4ce8ff; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--txt); font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; padding:32px 24px 64px; }
+    .wrap { max-width:1280px; margin:0 auto; }
+    h1 { font-size:24px; font-weight:600; letter-spacing:.3px; }
+    .sub { margin-top:6px; font-size:13px; color:var(--mut); line-height:1.6; }
+    .section { margin-top:34px; }
+    .sec-head { display:flex; align-items:center; gap:10px; margin-bottom:14px; }
+    .tag { font-size:11px; padding:2px 9px; border-radius:999px; border:1px solid rgba(245,180,76,.5); color:var(--amb); background:rgba(245,180,76,.12); font-family:ui-monospace,Consolas,monospace; }
+    .tag.cyn { border-color:rgba(76,232,255,.45); color:var(--cyn); background:rgba(76,232,255,.1); }
+    .video-card { background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+    video { width:100%; display:block; background:#000; max-height:70vh; }
+    .cap { padding:12px 16px; font-size:12.5px; color:var(--mut); display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(360px,1fr)); gap:16px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+    .card img { width:100%; display:block; aspect-ratio:16/10; object-fit:cover; }
+    .card .cap { padding:10px 14px; }
+    .links { display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; }
+    a.btn { text-decoration:none; color:var(--txt); background:rgba(255,255,255,0.06); border:1px solid var(--line); padding:7px 14px; border-radius:8px; font-size:12.5px; }
+    a.btn:hover { border-color:rgba(245,180,76,.5); background:rgba(245,180,76,.12); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Telepathy-Cube · 电影级 Cycles 物理渲染展厅</h1>
+    <p class="sub">上篇为 <strong>Blender 5.0.1 Cycles 物理路径追踪</strong>（可编辑场景 + 2 轴舵机 + 动态序列屏 + 50mm f/2.0 浅景深）；下篇为单反实拍概念照（供场景氛围参考）。</p>
+
+    <section class="section">
+      <div class="sec-head">
+        <h2>一、Blender 5.0.1 Cycles 物理动画短片</h2>
+        <span class="tag">100% NATIVE BLENDER + CODE AUDIO</span>
+      </div>
+      <div class="video-card">
+        <video controls loop playsinline autoplay muted>
+          <source src="./telepathy_cube_cinema.mp4" type="video/mp4" />
+        </video>
+        <div class="cap">
+          <span>《苏醒 · 50mm f/2.0》：1:1 (8.5 cm) 灵犀魔方 · 2 轴舵机平滑抬头转头 · 睁眼→眨眼→眯眼腮红 · 暖琥珀 Halo 真实照亮胡桃木与陶瓷杯</span>
+          <span>960×540 · 24fps · 5.0s · H.264 / AAC 48kHz</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="sec-head">
+        <h2>二、Cycles 路径追踪实拍静帧（1280×800 · 96 spp · 真实 2K 森林/暮色 HDRI）</h2>
+        <span class="tag">100% REAL 3D + PHYSICS</span>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <img src="./cycles/cycles_01_study_window_day.jpg" alt="日景窗外秋林" />
+          <div class="cap"><span>日景书房：窗外真实 2K 秋林散景 + 陶瓷杯 + 编织 USB-C 线 + 1:1 魔方</span></div>
+        </div>
+        <div class="card">
+          <img src="./cycles/cycles_02_desk_macro_dof.jpg" alt="50mm微距散景" />
+          <div class="cap"><span>50mm f/1.8 浅景深微距：虚化杯耳、烫金书脊散景与纯黑发光眼神</span></div>
+        </div>
+        <div class="card">
+          <img src="./cycles/cycles_03_night_practical.jpg" alt="黄昏台灯氛围" />
+          <div class="cap"><span>暮色弱光：户外暮色 HDRI + 橙红台灯暖光 + 琥珀 Halo 漫射</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="sec-head">
+        <h2>三、量产实拍概念照参考（基于 <code>01_hero_studio.jpg</code> 生成）</h2>
+        <span class="tag cyn">AI PHOTO CONCEPT REF</span>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <img src="./real_photo/photo_01_bedroom_morning.jpg" alt="清晨卧室摸头" />
+          <div class="cap"><span>清晨卧室摸头概念照（注：视觉比例略大于 8.5 cm）</span></div>
+        </div>
+        <div class="card">
+          <img src="./real_photo/photo_02_study_desk_night.jpg" alt="深夜书房对视" />
+          <div class="cap"><span>深夜书房对视概念照（注：视觉比例略大于 8.5 cm）</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="sec-head">
+        <h2>四、可交互展示</h2>
+      </div>
+      <div class="links">
+        <a class="btn" href="http://127.0.0.1:4176/index.html" target="_blank">打开 interior_showcase (InteriorGS 3DGS · 4176)</a>
+        <a class="btn" href="http://127.0.0.1:4173/index.html" target="_blank">打开 twin_studio (8 场景数字孪生 · 4173)</a>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

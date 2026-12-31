@@ -1,0 +1,46 @@
+# Build directories
+build/
+build-*/
+out/
+cmake-build-*/
+
+# IDE & Editor
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.vcxproj*
+*.sln
+
+# ESP-IDF build artifacts
+apps/firmware_esp32s3/build/
+apps/firmware_esp32s3/sdkconfig
+apps/firmware_esp32s3/sdkconfig.old
+apps/firmware_esp32s3/managed_components/
+
+# Showcase dependencies & heavy / external assets
+**/node_modules/
+**/raw_assets/
+**/screen_seq/
+*.blend1
+*.hdr
+*.ply
+*.splat
+*.spz
+*.sog
+*.ksplat
+
+# Temp / generated captures
+*.tmp
+*.log
+*.png
+!docs/**/*.png
+.env
+
+# OS & Python cache
+.DS_Store
+Thumbs.db
+desktop.ini
+__pycache__/
+*.pyc

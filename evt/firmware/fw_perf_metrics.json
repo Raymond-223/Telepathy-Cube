@@ -1,0 +1,1479 @@
+{
+  "meta": {
+    "route": "Route A (EVT, aligned to mech_cad #68 & ee_bom #67)",
+    "mcu": "ESP32-S3-WROOM-1-N16R8 (dual Xtensa LX7 @ 240 MHz, 512 KB SRAM, 8 MB Octal PSRAM)",
+    "display_primary": "1.75\" circular AMOLED CO5300 466x466 QSPI (IC max 50 MHz; ESP32-S3 SPI2 PLL_F80M/2 = 40 MHz real max)",
+    "display_backup": "2.06\" rectangular AMOLED 410x502 QSPI",
+    "servos": "2x Feetech STS3032 (Pitch -10..+22 deg, Yaw +-60 deg, backlash <= 0.5 deg, upright Yaw + horizontal Pitch)",
+    "external_repo_note": "External repo/ already contains apps/firmware_esp32s3/ (read-only, untouched by fw_audit).",
+    "mech_baseline_ref": {
+      "base_od_mm": 82.0,
+      "base_h_mm": 34.0,
+      "steel_od_mm": 81.6,
+      "steel_mass_g": 162.5,
+      "silicone_ring": "R_in=37.0..R_out=40.8mm, t=1.2mm, R_mid=38.9mm",
+      "ring_pcb_id_od_mm": [
+        46.0,
+        76.4
+      ],
+      "acrylic_id_od_mm": [
+        56.0,
+        81.2
+      ],
+      "pitch_soft_range_deg": [
+        -10.0,
+        22.0
+      ],
+      "pitch_pivot_z_mm": 46.8,
+      "pitch_pivot_y_mm": 8.0,
+      "neck_gap_mm": 12.8,
+      "shell_top_height_mm": 118.8,
+      "tabletop_total_height_mm": 120.0,
+      "cable_d_mm": 3.6,
+      "slot_w_mm": 5.8
+    },
+    "repo_line_audit_scope": "Historical patch-plan anchors; repo/ now already contains apps/firmware_esp32s3/ & updates (read-only).",
+    "tof": "ST VL53L5CX narrow sub-board 14.0x6.2x1.0mm + SH1.0-6P + dual-cavity Poron (45x45 deg FoV, 8x8 @ 15 Hz max)",
+    "note": "Cycle counts & latencies are physics/architecture models pending physical EVT bench measurements."
+  },
+  "qspi_bandwidth": {
+    "full_frame": [
+      {
+        "res": "466x466",
+        "clk_mhz": 40.0,
+        "esp32s3_spi2_achievable": true,
+        "spi2_divider_note": "PLL_F80M/2 = 40 MHz (S3 legal max)",
+        "circular_mask": false,
+        "row_group": 0,
+        "bytes_total": 434312,
+        "kib": 424.13,
+        "theo_bw_MBps": 20.0,
+        "theo_fps_no_overhead": 46.05,
+        "effective_bw_MBps": 17.89,
+        "wire_ms": 21.73,
+        "overhead_ms": 0.13,
+        "total_transfer_ms": 24.28,
+        "raw_fps_ceiling": 41.19,
+        "te_slots_at_60hz": 2,
+        "te_synced_fps": 30.0,
+        "in_co5300_spec": true,
+        "s3_compliant_baseline": true,
+        "panel": "1.75\" circular AMOLED (Route A primary)"
+      },
+      {
+        "res": "466x466",
+        "clk_mhz": 50.0,
+        "esp32s3_spi2_achievable": false,
+        "spi2_divider_note": "CO5300 datasheet ceiling only; S3 integer div falls back to 40 MHz",
+        "circular_mask": false,
+        "row_group": 0,
+        "bytes_total": 434312,
+        "kib": 424.13,
+        "theo_bw_MBps": 25.0,
+        "theo_fps_no_overhead": 57.56,
+        "effective_bw_MBps": 22.33,
+        "wire_ms": 17.38,
+        "overhead_ms": 0.13,
+        "total_transfer_ms": 19.45,
+        "raw_fps_ceiling": 51.42,
+        "te_slots_at_60hz": 2,
+        "te_synced_fps": 30.0,
+        "in_co5300_spec": true,
+        "s3_compliant_baseline": false,
+        "panel": "1.75\" circular AMOLED (Route A primary)"
+      },
+      {
+        "res": "466x466",
+        "clk_mhz": 80.0,
+        "esp32s3_spi2_achievable": true,
+        "spi2_divider_note": "PLL_F80M/1 = 80 MHz (exceeds CO5300 50 MHz spec)",
+        "circular_mask": false,
+        "row_group": 0,
+        "bytes_total": 434312,
+        "kib": 424.13,
+        "theo_bw_MBps": 40.0,
+        "theo_fps_no_overhead": 92.1,
+        "effective_bw_MBps": 35.58,
+        "wire_ms": 10.87,
+        "overhead_ms": 0.13,
+        "total_transfer_ms": 12.21,
+        "raw_fps_ceiling": 81.93,
+        "te_slots_at_60hz": 1,
+        "te_synced_fps": 60.0,
+        "in_co5300_spec": false,
+        "s3_compliant_baseline": false,
+        "panel": "1.75\" circular AMOLED (Route A primary)"
+      },
+      {
+        "res": "410x410",
+        "clk_mhz": 40.0,
+        "esp32s3_spi2_achievable": true,
+        "spi2_divider_note": "PLL_F80M/2 = 40 MHz (S3 legal max)",
+        "circular_mask": false,
+        "row_group": 0,
+        "bytes_total": 336200,
+        "kib": 328.32,
+        "theo_bw_MBps": 20.0,
+        "theo_fps_no_overhead": 59.49,
+        "effective_bw_MBps": 17.88,
+        "wire_ms": 16.82,
+        "overhead_ms": 0.12,
+        "total_transfer_ms": 18.81,
+        "raw_fps_ceiling": 53.17,
+        "te_slots_at_60hz": 2,
+        "te_synced_fps": 30.0,
+        "in_co5300_spec": true,
+        "s3_compliant_baseline": true,
+        "panel": "410x410 reference square"
+      },
+      {
+        "res": "410x410",
+        "clk_mhz": 50.0,
+        "esp32s3_spi2_achievable": false,
+        "spi2_divider_note": "CO5300 datasheet ceiling only; S3 integer div falls back to 40 MHz",
+        "circular_mask": false,
+        "row_group": 0,
+        "bytes_total": 336200,
+        "kib": 328.32,
+        "theo_bw_MBps": 25.0,
+        "theo_fps_no_overhead": 74.36,
+        "effective_bw_MBps": 22.31,
+        "wire_ms": 13.46,
+        "overhead_ms": 0.12,
+        "total_transfer_ms": 15.07,
+        "raw_fps_ceiling": 66.36,
+        "te_slots_at_60hz": 1,
+        "te_synced_fps": 60.0,
+        "in_co5300_spec": true,
+        "s3_compliant_baseline": false,
+        "panel": "410x410 reference square"
+      },
+      {
+        "res": "410x410",
+        "clk_mhz": 80.0,
+        "esp32s3_spi2_achievable": true,
+        "spi2_divider_note": "PLL_F80M/1 = 80 MHz (exceeds CO5300 50 MHz spec)",
+        "circular_mask": false,
+        "row_group": 0,
+        "bytes_total": 336200,
+        "kib": 328.32,
+        "theo_bw_MBps": 40.0,
+        "theo_fps_no_overhead": 118.98,
+        "effective_bw_MBps": 35.53,
+        "wire_ms": 8.41,
+        "overhead_ms": 0.12,
+        "total_transfer_ms": 9.46,
+        "raw_fps_ceiling": 105.69,
+        "te_slots_at_60hz": 1,
+        "te_synced_fps": 60.0,
+        "in_co5300_spec": false,
+        "s3_compliant_baseline": false,
+        "panel": "410x410 reference square"
+      },
+      {
+        "res": "410x502",
+        "clk_mhz": 40.0,
+        "esp32s3_spi2_achievable": true,
+        "spi2_divider_note": "PLL_F80M/2 = 40 MHz (S3 legal max)",
+        "circular_mask": false,
+        "row_group": 0,
+        "bytes_total": 411640,
+        "kib": 401.99,
+        "theo_bw_MBps": 20.0,
+        "theo_fps_no_overhead": 48.59,
+        "effective_bw_MBps": 17.89,
+        "wire_ms": 20.6,
+        "overhead_ms": 0.13,
+        "total_transfer_ms": 23.01,
+        "raw_fps_ceiling": 43.46,
+        "te_slots_at_60hz": 2,
+        "te_synced_fps": 30.0,
+        "in_co5300_spec": true,
+        "s3_compliant_baseline": true,
+        "panel": "2.06\" rect AMOLED (Route A backup)"
+      },
+      {
+        "res": "410x502",
+        "clk_mhz": 50.0,
+        "esp32s3_spi2_achievable": false,
+        "spi2_divider_note": "CO5300 datasheet ceiling only; S3 integer div falls back to 40 MHz",
+        "circular_mask": false,
+        "row_group": 0,
+        "bytes_total": 411640,
+        "kib": 401.99,
+        "theo_bw_MBps": 25.0,
+        "theo_fps_no_overhead": 60.73,
+        "effective_bw_MBps": 22.33,
+        "wire_ms": 16.48,
+        "overhead_ms": 0.13,
+        "total_transfer_ms": 18.44,
+        "raw_fps_ceiling": 54.24,
+        "te_slots_at_60hz": 2,
+        "te_synced_fps": 30.0,
+        "in_co5300_spec": true,
+        "s3_compliant_baseline": false,
+        "panel": "2.06\" rect AMOLED (Route A backup)"
+      },
+      {
+        "res": "410x502",
+        "clk_mhz": 80.0,
+        "esp32s3_spi2_achievable": true,
+        "spi2_divider_note": "PLL_F80M/1 = 80 MHz (exceeds CO5300 50 MHz spec)",
+        "circular_mask": false,
+        "row_group": 0,
+        "bytes_total": 411640,
+        "kib": 401.99,
+        "theo_bw_MBps": 40.0,
+        "theo_fps_no_overhead": 97.17,
+        "effective_bw_MBps": 35.58,
+        "wire_ms": 10.3,
+        "overhead_ms": 0.13,
+        "total_transfer_ms": 11.57,
+        "raw_fps_ceiling": 86.43,
+        "te_slots_at_60hz": 1,
+        "te_synced_fps": 60.0,
+        "in_co5300_spec": false,
+        "s3_compliant_baseline": false,
+        "panel": "2.06\" rect AMOLED (Route A backup)"
+      },
+      {
+        "res": "480x480",
+        "clk_mhz": 40.0,
+        "esp32s3_spi2_achievable": true,
+        "spi2_divider_note": "PLL_F80M/2 = 40 MHz (S3 legal max)",
+        "circular_mask": false,
+        "row_group": 0,
+        "bytes_total": 460800,
+        "kib": 450.0,
+        "theo_bw_MBps": 20.0,
+        "theo_fps_no_overhead": 43.4,
+        "effective_bw_MBps": 17.89,
+        "wire_ms": 23.06,
+        "overhead_ms": 0.14,
+        "total_transfer_ms": 25.76,
+        "raw_fps_ceiling": 38.82,
+        "te_slots_at_60hz": 2,
+        "te_synced_fps": 30.0,
+        "in_co5300_spec": true,
+        "s3_compliant_baseline": true,
+        "panel": "Legacy repo/ 480x480 IPS"
+      },
+      {
+        "res": "480x480",
+        "clk_mhz": 50.0,
+        "esp32s3_spi2_achievable": false,
+        "spi2_divider_note": "CO5300 datasheet ceiling only; S3 integer div falls back to 40 MHz",
+        "circular_mask": false,
+        "row_group": 0,
+        "bytes_total": 460800,
+        "kib": 450.0,
+        "theo_bw_MBps": 25.0,
+        "theo_fps_no_overhead": 54.25,
+        "effective_bw_MBps": 22.33,
+        "wire_ms": 18.44,
+        "overhead_ms": 0.14,
+        "total_transfer_ms": 20.63,
+        "raw_fps_ceiling": 48.46,
+        "te_slots_at_60hz": 2,
+        "te_synced_fps": 30.0,
+        "in_co5300_spec": true,
+        "s3_compliant_baseline": false,
+        "panel": "Legacy repo/ 480x480 IPS"
+      },
+      {
+        "res": "480x480",
+        "clk_mhz": 80.0,
+        "esp32s3_spi2_achievable": true,
+        "spi2_divider_note": "PLL_F80M/1 = 80 MHz (exceeds CO5300 50 MHz spec)",
+        "circular_mask": false,
+        "row_group": 0,
+        "bytes_total": 460800,
+        "kib": 450.0,
+        "theo_bw_MBps": 40.0,
+        "theo_fps_no_overhead": 86.81,
+        "effective_bw_MBps": 35.59,
+        "wire_ms": 11.53,
+        "overhead_ms": 0.14,
+        "total_transfer_ms": 12.95,
+        "raw_fps_ceiling": 77.23,
+        "te_slots_at_60hz": 1,
+        "te_synced_fps": 60.0,
+        "in_co5300_spec": false,
+        "s3_compliant_baseline": false,
+        "panel": "Legacy repo/ 480x480 IPS"
+      }
+    ],
+    "circular_row_span_466": [
+      {
+        "res": "466x466",
+        "clk_mhz": 40.0,
+        "esp32s3_spi2_achievable": true,
+        "spi2_divider_note": "PLL_F80M/2 = 40 MHz (S3 legal max)",
+        "circular_mask": true,
+        "row_group": 1,
+        "bytes_total": 342008,
+        "kib": 333.99,
+        "theo_bw_MBps": 20.0,
+        "theo_fps_no_overhead": 46.05,
+        "effective_bw_MBps": 14.88,
+        "wire_ms": 18.96,
+        "overhead_ms": 1.91,
+        "total_transfer_ms": 22.99,
+        "raw_fps_ceiling": 43.51,
+        "te_slots_at_60hz": 2,
+        "te_synced_fps": 30.0,
+        "in_co5300_spec": true,
+        "s3_compliant_baseline": true
+      },
+      {
+        "res": "466x466",
+        "clk_mhz": 40.0,
+        "esp32s3_spi2_achievable": true,
+        "spi2_divider_note": "PLL_F80M/2 = 40 MHz (S3 legal max)",
+        "circular_mask": true,
+        "row_group": 4,
+        "bytes_total": 344520,
+        "kib": 336.45,
+        "theo_bw_MBps": 20.0,
+        "theo_fps_no_overhead": 46.05,
+        "effective_bw_MBps": 17.07,
+        "wire_ms": 17.69,
+        "overhead_ms": 0.52,
+        "total_transfer_ms": 20.18,
+        "raw_fps_ceiling": 49.56,
+        "te_slots_at_60hz": 2,
+        "te_synced_fps": 30.0,
+        "in_co5300_spec": true,
+        "s3_compliant_baseline": true
+      },
+      {
+        "res": "466x466",
+        "clk_mhz": 40.0,
+        "esp32s3_spi2_achievable": true,
+        "spi2_divider_note": "PLL_F80M/2 = 40 MHz (S3 legal max)",
+        "circular_mask": true,
+        "row_group": 8,
+        "bytes_total": 347576,
+        "kib": 339.43,
+        "theo_bw_MBps": 20.0,
+        "theo_fps_no_overhead": 46.05,
+        "effective_bw_MBps": 17.5,
+        "wire_ms": 17.61,
+        "overhead_ms": 0.29,
+        "total_transfer_ms": 19.86,
+        "raw_fps_ceiling": 50.36,
+        "te_slots_at_60hz": 2,
+        "te_synced_fps": 30.0,
+        "in_co5300_spec": true,
+        "s3_compliant_baseline": true
+      },
+      {
+        "res": "466x466",
+        "clk_mhz": 40.0,
+        "esp32s3_spi2_achievable": true,
+        "spi2_divider_note": "PLL_F80M/2 = 40 MHz (S3 legal max)",
+        "circular_mask": true,
+        "row_group": 16,
+        "bytes_total": 353496,
+        "kib": 345.21,
+        "theo_bw_MBps": 20.0,
+        "theo_fps_no_overhead": 46.05,
+        "effective_bw_MBps": 17.73,
+        "wire_ms": 17.79,
+        "overhead_ms": 0.17,
+        "total_transfer_ms": 19.94,
+        "raw_fps_ceiling": 50.15,
+        "te_slots_at_60hz": 2,
+        "te_synced_fps": 30.0,
+        "in_co5300_spec": true,
+        "s3_compliant_baseline": true
+      },
+      {
+        "res": "466x466",
+        "clk_mhz": 50.0,
+        "esp32s3_spi2_achievable": false,
+        "spi2_divider_note": "CO5300 datasheet ceiling only; S3 integer div falls back to 40 MHz",
+        "circular_mask": true,
+        "row_group": 1,
+        "bytes_total": 342008,
+        "kib": 333.99,
+        "theo_bw_MBps": 25.0,
+        "theo_fps_no_overhead": 57.56,
+        "effective_bw_MBps": 18.22,
+        "wire_ms": 15.17,
+        "overhead_ms": 1.91,
+        "total_transfer_ms": 18.77,
+        "raw_fps_ceiling": 53.27,
+        "te_slots_at_60hz": 2,
+        "te_synced_fps": 30.0,
+        "in_co5300_spec": true,
+        "s3_compliant_baseline": false
+      },
+      {
+        "res": "466x466",
+        "clk_mhz": 50.0,
+        "esp32s3_spi2_achievable": false,
+        "spi2_divider_note": "CO5300 datasheet ceiling only; S3 integer div falls back to 40 MHz",
+        "circular_mask": true,
+        "row_group": 4,
+        "bytes_total": 344520,
+        "kib": 336.45,
+        "theo_bw_MBps": 25.0,
+        "theo_fps_no_overhead": 57.56,
+        "effective_bw_MBps": 21.21,
+        "wire_ms": 14.16,
+        "overhead_ms": 0.52,
+        "total_transfer_ms": 16.25,
+        "raw_fps_ceiling": 61.55,
+        "te_slots_at_60hz": 1,
+        "te_synced_fps": 60.0,
+        "in_co5300_spec": true,
+        "s3_compliant_baseline": false
+      },
+      {
+        "res": "466x466",
+        "clk_mhz": 50.0,
+        "esp32s3_spi2_achievable": false,
+        "spi2_divider_note": "CO5300 datasheet ceiling only; S3 integer div falls back to 40 MHz",
+        "circular_mask": true,
+        "row_group": 8,
+        "bytes_total": 347576,
+        "kib": 339.43,
+        "theo_bw_MBps": 25.0,
+        "theo_fps_no_overhead": 57.56,
+        "effective_bw_MBps": 21.8,
+        "wire_ms": 14.09,
+        "overhead_ms": 0.29,
+        "total_transfer_ms": 15.94,
+        "raw_fps_ceiling": 62.72,
+        "te_slots_at_60hz": 1,
+        "te_synced_fps": 60.0,
+        "in_co5300_spec": true,
+        "s3_compliant_baseline": false
+      },
+      {
+        "res": "466x466",
+        "clk_mhz": 50.0,
+        "esp32s3_spi2_achievable": false,
+        "spi2_divider_note": "CO5300 datasheet ceiling only; S3 integer div falls back to 40 MHz",
+        "circular_mask": true,
+        "row_group": 16,
+        "bytes_total": 353496,
+        "kib": 345.21,
+        "theo_bw_MBps": 25.0,
+        "theo_fps_no_overhead": 57.56,
+        "effective_bw_MBps": 22.11,
+        "wire_ms": 14.24,
+        "overhead_ms": 0.17,
+        "total_transfer_ms": 15.99,
+        "raw_fps_ceiling": 62.55,
+        "te_slots_at_60hz": 1,
+        "te_synced_fps": 60.0,
+        "in_co5300_spec": true,
+        "s3_compliant_baseline": false
+      }
+    ],
+    "dirty_rect_transfer": [
+      {
+        "res": "280x200",
+        "clk_mhz": 40.0,
+        "esp32s3_spi2_achievable": true,
+        "spi2_divider_note": "PLL_F80M/2 = 40 MHz (S3 legal max)",
+        "circular_mask": false,
+        "row_group": 0,
+        "bytes_total": 112000,
+        "kib": 109.38,
+        "theo_bw_MBps": 20.0,
+        "theo_fps_no_overhead": 178.57,
+        "effective_bw_MBps": 17.77,
+        "wire_ms": 5.61,
+        "overhead_ms": 0.07,
+        "total_transfer_ms": 6.3,
+        "raw_fps_ceiling": 158.65,
+        "te_slots_at_60hz": 1,
+        "te_synced_fps": 60.0,
+        "in_co5300_spec": true,
+        "s3_compliant_baseline": true,
+        "desc": "tight eyes+mouth (no outer halo)"
+      },
+      {
+        "res": "280x200",
+        "clk_mhz": 50.0,
+        "esp32s3_spi2_achievable": false,
+        "spi2_divider_note": "CO5300 datasheet ceiling only; S3 integer div falls back to 40 MHz",
+        "circular_mask": false,
+        "row_group": 0,
+        "bytes_total": 112000,
+        "kib": 109.38,
+        "theo_bw_MBps": 25.0,
+        "theo_fps_no_overhead": 223.21,
+        "effective_bw_MBps": 22.15,
+        "wire_ms": 4.49,
+        "overhead_ms": 0.07,
+        "total_transfer_ms": 5.06,
+        "raw_fps_ceiling": 197.73,
+        "te_slots_at_60hz": 1,
+        "te_synced_fps": 60.0,
+        "in_co5300_spec": true,
+        "s3_compliant_baseline": false,
+        "desc": "tight eyes+mouth (no outer halo)"
+      },
+      {
+        "res": "320x240",
+        "clk_mhz": 40.0,
+        "esp32s3_spi2_achievable": true,
+        "spi2_divider_note": "PLL_F80M/2 = 40 MHz (S3 legal max)",
+        "circular_mask": false,
+        "row_group": 0,
+        "bytes_total": 153600,
+        "kib": 150.0,
+        "theo_bw_MBps": 20.0,
+        "theo_fps_no_overhead": 130.21,
+        "effective_bw_MBps": 17.82,
+        "wire_ms": 7.69,
+        "overhead_ms": 0.08,
+        "total_transfer_ms": 8.62,
+        "raw_fps_ceiling": 115.99,
+        "te_slots_at_60hz": 1,
+        "te_synced_fps": 60.0,
+        "in_co5300_spec": true,
+        "s3_compliant_baseline": true,
+        "desc": "eyes+blush+halo_cropped"
+      },
+      {
+        "res": "320x240",
+        "clk_mhz": 50.0,
+        "esp32s3_spi2_achievable": false,
+        "spi2_divider_note": "CO5300 datasheet ceiling only; S3 integer div falls back to 40 MHz",
+        "circular_mask": false,
+        "row_group": 0,
+        "bytes_total": 153600,
+        "kib": 150.0,
+        "theo_bw_MBps": 25.0,
+        "theo_fps_no_overhead": 162.76,
+        "effective_bw_MBps": 22.22,
+        "wire_ms": 6.15,
+        "overhead_ms": 0.08,
+        "total_transfer_ms": 6.91,
+        "raw_fps_ceiling": 144.65,
+        "te_slots_at_60hz": 1,
+        "te_synced_fps": 60.0,
+        "in_co5300_spec": true,
+        "s3_compliant_baseline": false,
+        "desc": "eyes+blush+halo_cropped"
+      },
+      {
+        "res": "390x390",
+        "clk_mhz": 40.0,
+        "esp32s3_spi2_achievable": true,
+        "spi2_divider_note": "PLL_F80M/2 = 40 MHz (S3 legal max)",
+        "circular_mask": false,
+        "row_group": 0,
+        "bytes_total": 304200,
+        "kib": 297.07,
+        "theo_bw_MBps": 20.0,
+        "theo_fps_no_overhead": 65.75,
+        "effective_bw_MBps": 17.87,
+        "wire_ms": 15.22,
+        "overhead_ms": 0.11,
+        "total_transfer_ms": 17.02,
+        "raw_fps_ceiling": 58.75,
+        "te_slots_at_60hz": 2,
+        "te_synced_fps": 30.0,
+        "in_co5300_spec": true,
+        "s3_compliant_baseline": true,
+        "desc": "repo/ ambient glow r=195 bbox"
+      },
+      {
+        "res": "390x390",
+        "clk_mhz": 50.0,
+        "esp32s3_spi2_achievable": false,
+        "spi2_divider_note": "CO5300 datasheet ceiling only; S3 integer div falls back to 40 MHz",
+        "circular_mask": false,
+        "row_group": 0,
+        "bytes_total": 304200,
+        "kib": 297.07,
+        "theo_bw_MBps": 25.0,
+        "theo_fps_no_overhead": 82.18,
+        "effective_bw_MBps": 22.3,
+        "wire_ms": 12.18,
+        "overhead_ms": 0.11,
+        "total_transfer_ms": 13.64,
+        "raw_fps_ceiling": 73.31,
+        "te_slots_at_60hz": 1,
+        "te_synced_fps": 60.0,
+        "in_co5300_spec": true,
+        "s3_compliant_baseline": false,
+        "desc": "repo/ ambient glow r=195 bbox"
+      }
+    ]
+  },
+  "render_cycles_240mhz": {
+    "cpu_mhz": 240,
+    "core1_misc_overhead_ms": 1.2,
+    "unoptimized_466x466": {
+      "dream_aurora_render_ms": 235.0,
+      "dream_aurora_breakdown_ms": {
+        "gradient": 10.92,
+        "lunar_glow_moon": 16.2,
+        "gaussian_3_ribbons": 120.05,
+        "ridge_parallax_col_major": 14.64,
+        "particles_glow": 3.11,
+        "vignette_full": 68.77,
+        "eyelid_arcs": 1.31
+      },
+      "dream_starry_note": "ribbon_strength=0.18 > 0.04, so StarrySky STILL executes all 3 Gaussian bands!",
+      "dream_rainy_render_ms": 234.14,
+      "floating_eyes_neutral_render_ms": 51.51,
+      "floating_eyes_interact_render_ms": 55.01,
+      "floating_eyes_breakdown_ms": {
+        "clear_434KB": 2.26,
+        "ambient_glow_r195": 29.55,
+        "two_eye_glows": 14.5,
+        "two_eye_boxes_spec": 3.61,
+        "blush_glows": 3.5,
+        "mouth_arc": 0.37,
+        "activity_starcatch": 1.22
+      },
+      "dream_aurora_480_legacy_ms": 249.33,
+      "pipeline_single_buf_40mhz": {
+        "dream_aurora": {
+          "render_ms": 236.2,
+          "qspi_ms": 24.28,
+          "frame_period_ms": 260.48,
+          "raw_fps": 3.8,
+          "te_synced_fps": 3.8,
+          "te_slots": 16
+        },
+        "floating_eyes_interact": {
+          "render_ms": 56.21,
+          "qspi_ms": 24.28,
+          "frame_period_ms": 80.49,
+          "raw_fps": 12.4,
+          "te_synced_fps": 12.0,
+          "te_slots": 5
+        }
+      },
+      "repo_vtaskdelay_16ms_bug_dream_fps": 3.6
+    },
+    "optimized_466x466": {
+      "dream_halfres_lut_render_ms": 16.66,
+      "dream_breakdown_ms": {
+        "grad_bg_halfres_masked": 2.13,
+        "ribbons_exp_lut_sram": 2.39,
+        "ridge_row_major": 0.26,
+        "vignette_lut": 1.78,
+        "particles_halfres": 0.15,
+        "upscale_2x_bayer_dither": 9.94
+      },
+      "floating_eyes_dirty_sram_render_ms": 4.3,
+      "pipeline_double_buf_40mhz": {
+        "note": "REAL ESP32-S3 compliant baseline (SPI2 PLL_F80M/2 = 40 MHz)",
+        "dream_aurora_full": {
+          "render_ms": 17.86,
+          "qspi_ms": 24.28,
+          "frame_period_ms": 24.28,
+          "raw_fps": 41.2,
+          "te_synced_fps": 30.0,
+          "te_slots": 2
+        },
+        "dream_aurora_circ_grp8": {
+          "render_ms": 17.86,
+          "qspi_ms": 19.86,
+          "frame_period_ms": 19.86,
+          "raw_fps": 50.4,
+          "te_synced_fps": 30.0,
+          "te_slots": 2
+        },
+        "floating_eyes_dirty_320x240": {
+          "render_ms": 5.5,
+          "qspi_ms": 8.62,
+          "frame_period_ms": 8.62,
+          "raw_fps": 116.0,
+          "te_synced_fps": 60.0,
+          "te_slots": 1
+        }
+      },
+      "pipeline_double_buf_50mhz_ic_ref_only": {
+        "note": "CO5300 datasheet ceiling reference only; ESP32-S3 SPI2 integer divider cannot hit 50 MHz (falls back to 40 MHz)",
+        "dream_aurora_full": {
+          "render_ms": 17.86,
+          "qspi_ms": 19.45,
+          "frame_period_ms": 19.45,
+          "raw_fps": 51.4,
+          "te_synced_fps": 30.0,
+          "te_slots": 2
+        },
+        "dream_aurora_circ_grp8": {
+          "render_ms": 17.86,
+          "qspi_ms": 15.94,
+          "frame_period_ms": 17.86,
+          "raw_fps": 56.0,
+          "te_synced_fps": 30.0,
+          "te_slots": 2
+        },
+        "floating_eyes_dirty_320x240": {
+          "render_ms": 5.5,
+          "qspi_ms": 6.91,
+          "frame_period_ms": 6.91,
+          "raw_fps": 144.7,
+          "te_synced_fps": 60.0,
+          "te_slots": 1
+        }
+      }
+    },
+    "ribbon_inner_loop_iters_466": 202710,
+    "ribbon_inner_loop_iters_480": 208800,
+    "audio_chunk_368_duration_ms": 16.69,
+    "audio_underrun_below_fps": 59.9
+  },
+  "amoled_dithering": {
+    "preset": "StarrySky (6,10,28)->(18,28,66)",
+    "unique_bands_trunc_repo": 13,
+    "avg_row_height_px_per_band_trunc": 35.8,
+    "mean_delta_rgb_trunc": 6.28,
+    "unique_codes_bayer4": 19,
+    "perceived_mean_delta_rgb_bayer4": 1.84,
+    "note": "repo/ uses `& 0xF8` truncation: (6,10,28) collapses to (0,8,24), creating visible dark-gradient steps on AMOLED."
+  },
+  "kinematics_and_clip": {
+    "pitch_limit_v33_deg": [
+      -10.0,
+      22.0
+    ],
+    "pitch_checks_vs_v33_22deg": {
+      "PetNuzzle (legacy 17.5+2.2*sin)": {
+        "min_deg": 15.3,
+        "max_deg": 19.7,
+        "margin_to_limit_deg": 2.3,
+        "pct_time_clipped_hi": 0.0,
+        "pct_time_clipped_lo": 0.0
+      },
+      "StarCatch catching (legacy 21.0/15.5)": {
+        "min_deg": 15.5,
+        "max_deg": 21.0,
+        "margin_to_limit_deg": 1.0,
+        "pct_time_clipped_hi": 0.0,
+        "pct_time_clipped_lo": 0.0
+      },
+      "Bubbles (legacy 12.5+4.5*cos)": {
+        "min_deg": 8.0,
+        "max_deg": 17.0,
+        "margin_to_limit_deg": 5.0,
+        "pct_time_clipped_hi": 0.0,
+        "pct_time_clipped_lo": 0.0
+      },
+      "Eureka egg (legacy 16.0)": {
+        "min_deg": 16.0,
+        "max_deg": 16.0,
+        "margin_to_limit_deg": 6.0,
+        "pct_time_clipped_hi": 0.0,
+        "pct_time_clipped_lo": 0.0
+      },
+      "PetNuzzle (live repo/ 14.5+1.8*sin)": {
+        "min_deg": 12.7,
+        "max_deg": 16.3,
+        "margin_to_limit_deg": 5.7,
+        "pct_time_clipped_hi": 0.0,
+        "pct_time_clipped_lo": 0.0
+      },
+      "StarCatch catching (live repo/ 16.5/13.0)": {
+        "min_deg": 13.0,
+        "max_deg": 16.5,
+        "margin_to_limit_deg": 5.5,
+        "pct_time_clipped_hi": 0.0,
+        "pct_time_clipped_lo": 0.0
+      },
+      "Fish bite (15.0/3.5)": {
+        "min_deg": 15.0,
+        "max_deg": 15.0,
+        "margin_to_limit_deg": 7.0,
+        "pct_time_clipped_hi": 0.0,
+        "pct_time_clipped_lo": 0.0
+      },
+      "GreetApproach (7.0+6.5)": {
+        "min_deg": 13.5,
+        "max_deg": 13.5,
+        "margin_to_limit_deg": 8.5,
+        "pct_time_clipped_hi": 0.0,
+        "pct_time_clipped_lo": 0.0
+      },
+      "Daydream (9.0+3.5*sin)": {
+        "min_deg": 5.5,
+        "max_deg": 12.5,
+        "margin_to_limit_deg": 9.5,
+        "pct_time_clipped_hi": 0.0,
+        "pct_time_clipped_lo": 0.0
+      },
+      "Paint (8.0-gy*10)": {
+        "min_deg": 5.5,
+        "max_deg": 10.5,
+        "margin_to_limit_deg": 11.5,
+        "pct_time_clipped_hi": 0.0,
+        "pct_time_clipped_lo": 0.0
+      },
+      "Plant bloom (10.0/4.5)": {
+        "min_deg": 10.0,
+        "max_deg": 10.0,
+        "margin_to_limit_deg": 12.0,
+        "pct_time_clipped_hi": 0.0,
+        "pct_time_clipped_lo": 0.0
+      },
+      "Nap droop (5.0-droop*9.5)": {
+        "min_deg": -4.5,
+        "max_deg": 5.0,
+        "margin_to_limit_deg": 17.0,
+        "pct_time_clipped_hi": 0.0,
+        "pct_time_clipped_lo": 0.0
+      },
+      "Sleep droop (-8.0)": {
+        "min_deg": -8.0,
+        "max_deg": -8.0,
+        "margin_to_limit_deg": 30.0,
+        "pct_time_clipped_hi": 0.0,
+        "pct_time_clipped_lo": 0.0
+      }
+    },
+    "pitch_checks_legacy_vs_18deg": {
+      "PetNuzzle (17.5+2.2*sin vs 18°)": {
+        "min_deg": 15.3,
+        "max_deg": 19.7,
+        "margin_to_limit_deg": -1.7,
+        "pct_time_clipped_hi": 43.2,
+        "pct_time_clipped_lo": 0.0
+      },
+      "StarCatch (21.0/15.5 vs 18°)": {
+        "min_deg": 15.5,
+        "max_deg": 21.0,
+        "margin_to_limit_deg": -3.0,
+        "pct_time_clipped_hi": 14.9,
+        "pct_time_clipped_lo": 0.0
+      }
+    },
+    "circle_clip_checks_466": {
+      "StarCatch star extreme (legacy 480: 405,62 r=13)": {
+        "max_r_from_center_px": 255.7,
+        "inside_bezel_233": false,
+        "inside_safe_222": false,
+        "inside_safe_216": false,
+        "clipped_if_scale_to_466_R233": true
+      },
+      "Fish ripple outer (legacy 480: 368,404 r=32)": {
+        "max_r_from_center_px": 240.0,
+        "inside_bezel_233": false,
+        "inside_safe_222": false,
+        "inside_safe_216": false,
+        "clipped_if_scale_to_466_R233": true
+      },
+      "StarCatch star extreme (live repo/ 466: 346,79 r=13.5)": {
+        "max_r_from_center_px": 204.5,
+        "inside_bezel_233": true,
+        "inside_safe_222": true,
+        "inside_safe_216": true,
+        "clipped_if_scale_to_466_R233": false
+      },
+      "StarCatch glow extreme (live repo/ 466: 346,79 r=24)": {
+        "max_r_from_center_px": 215.0,
+        "inside_bezel_233": true,
+        "inside_safe_222": true,
+        "inside_safe_216": true,
+        "clipped_if_scale_to_466_R233": false
+      },
+      "Fish ripple outer (live repo/ 466: 333,379 r=26)": {
+        "max_r_from_center_px": 203.0,
+        "inside_bezel_233": true,
+        "inside_safe_222": true,
+        "inside_safe_216": true,
+        "clipped_if_scale_to_466_R233": false
+      },
+      "Plant base shadow (legacy 480: 278,434)": {
+        "max_r_from_center_px": 197.7,
+        "inside_bezel_233": true,
+        "inside_safe_222": true,
+        "inside_safe_216": true,
+        "clipped_if_scale_to_466_R233": false
+      },
+      "Paint extreme (legacy 480: 340,398 r=24)": {
+        "max_r_from_center_px": 211.0,
+        "inside_bezel_233": true,
+        "inside_safe_222": true,
+        "inside_safe_216": true,
+        "clipped_if_scale_to_466_R233": false
+      },
+      "Read book corner (legacy 480: 294,426 r=4)": {
+        "max_r_from_center_px": 197.7,
+        "inside_bezel_233": true,
+        "inside_safe_222": true,
+        "inside_safe_216": true,
+        "clipped_if_scale_to_466_R233": false
+      },
+      "Daydream moon (legacy 480: 376,99 r=34)": {
+        "max_r_from_center_px": 229.9,
+        "inside_bezel_233": true,
+        "inside_safe_222": false,
+        "inside_safe_216": false,
+        "clipped_if_scale_to_466_R233": false
+      },
+      "Creature ambient glow (466: 233,233 r=195)": {
+        "max_r_from_center_px": 195.0,
+        "inside_bezel_233": true,
+        "inside_safe_222": true,
+        "inside_safe_216": true,
+        "clipped_if_scale_to_466_R233": false
+      }
+    },
+    "motion_samples_scope": "Compares historical curves and live repo//curves against CAD (-10..+22 deg) and 466px round bezel (R=233 px / safe R=216-222 px).",
+    "compliance_vs_sts3032": {
+      "sts3032_backlash_deg_spec": 0.5,
+      "sts3032_encoder_res_deg": 0.088,
+      "repo_compliance_trigger_deg": 2.8,
+      "ratio_trigger_to_backlash": 5.6,
+      "sts3032_rated_torque_kgcm_4v8": 1.15,
+      "sts3032_stall_torque_kgcm_4v8": 3.5,
+      "est_gear_ratio": "1:205 metal",
+      "cad_stl_robot_mass_g": 430.0,
+      "cad_stl_steel_plate_g": 162.5,
+      "cad_silicone_ring_g": 1.5,
+      "cad_ring_mid_radius_mm": 38.9,
+      "cad_effective_tip_radius_worst_mm": 37.12,
+      "est_desk_skid_torque_kgcm_mu07": 1.17,
+      "cad_tip_force_N_at_90mm": 1.74,
+      "cad_tip_force_gf_at_90mm": 177.0,
+      "cad_top_shell_z_mm": 118.8,
+      "cad_tabletop_height_mm": 120.0,
+      "cad_tip_force_N_at_top": 1.3,
+      "cad_tip_force_gf_at_top": 133.0,
+      "worst_roll_0p8mm_push_90mm_N": 1.73,
+      "worst_roll_0p8mm_push_top_N": 1.29,
+      "passes_1p65N_at_90mm": true,
+      "passes_1p30N_at_top": true,
+      "ee_v5v_head_peak_V": 4.546,
+      "ee_v5v_head_dual_stall_limited_V": 4.543,
+      "finding": "continuous VHB silicone ring (R=37.0..40.8 mm, 430.0 g, -0.5 mm roll-in + +22° CG shift -> r_eff=37.12 mm) PASSES stability targets: 1.74 N (177 gf) @90mm and 1.30 N (133 gf) @120mm top! Desk skid torque (~1.17 kg·cm @ R_mid=38.9 mm, mu=0.70) is now ~equal to STS3032 rated (1.15 kg·cm) but still well below stall (3.50 kg·cm), confirming trigger 2.8° + 320 mA dual-criteria compliance."
+    }
+  },
+  "vl53l5cx_patrol_mc": {
+    "static_center_no_sun": {
+      "patrol_amp_deg": 0.0,
+      "patrol_max_speed_dps": 0.0,
+      "sun_status255_prob": 0.0,
+      "detect_rate_pct": 40.2,
+      "latency_p50_s": 0.07,
+      "latency_p95_s": 0.07,
+      "false_drops_per_20s": 0.0,
+      "coverage_yaw_range_deg": "±22.5°"
+    },
+    "patrol_38deg_15dps_no_sun": {
+      "patrol_amp_deg": 38.0,
+      "patrol_max_speed_dps": 15.0,
+      "sun_status255_prob": 0.0,
+      "detect_rate_pct": 100.0,
+      "latency_p50_s": 1.67,
+      "latency_p95_s": 9.8,
+      "false_drops_per_20s": 0.0,
+      "coverage_yaw_range_deg": "±60.5°"
+    },
+    "patrol_38deg_25dps_no_sun": {
+      "patrol_amp_deg": 38.0,
+      "patrol_max_speed_dps": 25.0,
+      "sun_status255_prob": 0.0,
+      "detect_rate_pct": 100.0,
+      "latency_p50_s": 0.93,
+      "latency_p95_s": 5.87,
+      "false_drops_per_20s": 0.0,
+      "coverage_yaw_range_deg": "±60.5°"
+    },
+    "patrol_38deg_25dps_sun50": {
+      "patrol_amp_deg": 38.0,
+      "patrol_max_speed_dps": 25.0,
+      "sun_status255_prob": 0.5,
+      "detect_rate_pct": 100.0,
+      "latency_p50_s": 1.6,
+      "latency_p95_s": 6.4,
+      "false_drops_per_20s": 0.0,
+      "coverage_yaw_range_deg": "±60.5°"
+    },
+    "patrol_38deg_25dps_sun85": {
+      "patrol_amp_deg": 38.0,
+      "patrol_max_speed_dps": 25.0,
+      "sun_status255_prob": 0.85,
+      "detect_rate_pct": 87.35,
+      "latency_p50_s": 5.73,
+      "latency_p95_s": 17.0,
+      "false_drops_per_20s": 0.0015,
+      "coverage_yaw_range_deg": "±60.5°"
+    }
+  },
+  "repo_line_audit": [
+    {
+      "file": "apps/firmware_esp32p4/CMakeLists.txt",
+      "expected_line": 3,
+      "actual_lines": [
+        3
+      ],
+      "needle": "EXTRA_COMPONENT_DIRS",
+      "verified": true,
+      "snippet": "set(EXTRA_COMPONENT_DIRS"
+    },
+    {
+      "file": "apps/firmware_esp32p4/main/CMakeLists.txt",
+      "expected_line": 1,
+      "actual_lines": [
+        1
+      ],
+      "needle": "idf_component_register",
+      "verified": true,
+      "snippet": "idf_component_register("
+    },
+    {
+      "file": "apps/firmware_esp32p4/sdkconfig.defaults",
+      "expected_line": 2,
+      "actual_lines": [
+        2
+      ],
+      "needle": "CONFIG_IDF_TARGET=\"esp32p4\"",
+      "verified": true,
+      "snippet": "CONFIG_IDF_TARGET=\"esp32p4\""
+    },
+    {
+      "file": "apps/firmware_esp32p4/sdkconfig.defaults",
+      "expected_line": 4,
+      "actual_lines": [
+        4
+      ],
+      "needle": "CONFIG_SPIRAM_SIZE=33554432",
+      "verified": true,
+      "snippet": "CONFIG_SPIRAM_SIZE=33554432"
+    },
+    {
+      "file": "apps/firmware_esp32p4/main/app_main.cpp",
+      "expected_line": 15,
+      "actual_lines": [],
+      "needle": "PetEngine g_engine",
+      "verified": false,
+      "snippet": "fw::SpscQueue<hal::ServoCommand, 16> g_servo_queue;"
+    },
+    {
+      "file": "apps/firmware_esp32p4/main/app_main.cpp",
+      "expected_line": 47,
+      "actual_lines": [
+        49
+      ],
+      "needle": "audio_chunk[368]",
+      "verified": false,
+      "snippet": "constexpr uint32_t kFrameMs = 16;  // ~60 Hz"
+    },
+    {
+      "file": "apps/firmware_esp32p4/main/app_main.cpp",
+      "expected_line": 82,
+      "actual_lines": [],
+      "needle": "vTaskDelay(pdMS_TO_TICKS(kFrameMs))",
+      "verified": false,
+      "snippet": "if (g_board.led_ring) {"
+    },
+    {
+      "file": "apps/firmware_esp32p4/main/app_main.cpp",
+      "expected_line": 92,
+      "actual_lines": [
+        109
+      ],
+      "needle": "init_board_hal",
+      "verified": false,
+      "snippet": "const TickType_t period = pdMS_TO_TICKS(kFrameMs);"
+    },
+    {
+      "file": "apps/firmware_esp32p4/main/app_main.cpp",
+      "expected_line": 97,
+      "actual_lines": [
+        124,
+        125
+      ],
+      "needle": "xTaskCreatePinnedToCore",
+      "verified": false,
+      "snippet": "} else {"
+    },
+    {
+      "file": "apps/firmware_esp32p4/main/spsc_queue.h",
+      "expected_line": 45,
+      "actual_lines": [
+        45,
+        46
+      ],
+      "needle": "alignas(64)",
+      "verified": true,
+      "snippet": "alignas(64) std::atomic<std::size_t> head_{0};"
+    },
+    {
+      "file": "libs/pet_core/CMakeLists.txt",
+      "expected_line": 3,
+      "actual_lines": [
+        35
+      ],
+      "needle": "add_library(pet_core STATIC",
+      "verified": false,
+      "snippet": "set(PET_CORE_SOURCES"
+    },
+    {
+      "file": "libs/hal_contract/CMakeLists.txt",
+      "expected_line": 3,
+      "actual_lines": [
+        8
+      ],
+      "needle": "add_library(hal_contract INTERFACE",
+      "verified": false,
+      "snippet": "if(ESP_PLATFORM)"
+    },
+    {
+      "file": "libs/hal_contract/include/hal/blitter.h",
+      "expected_line": 15,
+      "actual_lines": [],
+      "needle": "0xF8u",
+      "verified": false,
+      "snippet": "(((static_cast<uint16_t>(r) * 31u + 127u) / 255u) << 11) |"
+    },
+    {
+      "file": "libs/hal_contract/include/hal/sensor_source.h",
+      "expected_line": 21,
+      "actual_lines": [],
+      "needle": "mmWave",
+      "verified": false,
+      "snippet": "// Route A VL53L5CX ToF presence and bearing; driver rejects invalid zones."
+    },
+    {
+      "file": "libs/pet_core/include/pet/config.h",
+      "expected_line": 8,
+      "actual_lines": [],
+      "needle": "kScreenWidth = 480",
+      "verified": false,
+      "snippet": "inline constexpr int kScreenWidth = 466;"
+    },
+    {
+      "file": "libs/pet_core/include/pet/config.h",
+      "expected_line": 18,
+      "actual_lines": [],
+      "needle": "kPitchSoftMaxDeg = 25.0f",
+      "verified": false,
+      "snippet": "inline constexpr float kYawSoftMaxDeg = 60.0f;"
+    },
+    {
+      "file": "libs/pet_core/include/pet/config.h",
+      "expected_line": 24,
+      "actual_lines": [],
+      "needle": "kPetNuzzlePitchDeg = 17.5f",
+      "verified": false,
+      "snippet": "inline constexpr float kCompanionPitchDeg = 7.0f;"
+    },
+    {
+      "file": "libs/pet_core/include/pet/config.h",
+      "expected_line": 33,
+      "actual_lines": [],
+      "needle": "kComplianceTriggerDeg = 6.5f",
+      "verified": false,
+      "snippet": ""
+    },
+    {
+      "file": "libs/pet_core/include/pet/blitter_sw.h",
+      "expected_line": 42,
+      "actual_lines": [
+        50
+      ],
+      "needle": "fb_[cfg::kScreenWidth * cfg::kScreenHeight]",
+      "verified": false,
+      "snippet": "hal::Rect consume_dirty() override;"
+    },
+    {
+      "file": "libs/pet_core/include/pet/motion_mapper.h",
+      "expected_line": 25,
+      "actual_lines": [],
+      "needle": "pitch_deg_{7.0f}",
+      "verified": false,
+      "snippet": "float pitch_deg_{cfg::kCompanionPitchDeg};"
+    },
+    {
+      "file": "libs/pet_core/include/pet/types.h",
+      "expected_line": 139,
+      "actual_lines": [],
+      "needle": "pitch_deg{6.5f}",
+      "verified": false,
+      "snippet": "float yaw_deg{0.0f};"
+    },
+    {
+      "file": "libs/pet_core/include/pet/types.h",
+      "expected_line": 147,
+      "actual_lines": [],
+      "needle": "commanded_pitch_deg{6.5f}",
+      "verified": false,
+      "snippet": "struct MotionOutput {"
+    },
+    {
+      "file": "libs/pet_core/src/engine/pet_engine.cpp",
+      "expected_line": 106,
+      "actual_lines": [
+        106,
+        294,
+        324,
+        527,
+        538
+      ],
+      "needle": "overrides_.force_dream",
+      "verified": true,
+      "snippet": "(!overrides_.force_dream || overrides.dream != overrides_.dream);"
+    },
+    {
+      "file": "libs/pet_core/src/engine/pet_engine.cpp",
+      "expected_line": 145,
+      "actual_lines": [
+        147,
+        276
+      ],
+      "needle": "trigger_shake",
+      "verified": false,
+      "snippet": "}"
+    },
+    {
+      "file": "libs/pet_core/src/engine/pet_engine.cpp",
+      "expected_line": 156,
+      "actual_lines": [
+        159,
+        278,
+        280,
+        282
+      ],
+      "needle": "set_upside_down",
+      "verified": false,
+      "snippet": "sp_squash_y_.v -= 2.2f;"
+    },
+    {
+      "file": "libs/pet_core/src/engine/pet_engine.cpp",
+      "expected_line": 266,
+      "actual_lines": [
+        275,
+        659
+      ],
+      "needle": "shake_event",
+      "verified": false,
+      "snippet": "}"
+    },
+    {
+      "file": "libs/pet_core/src/engine/pet_engine.cpp",
+      "expected_line": 276,
+      "actual_lines": [
+        285
+      ],
+      "needle": "state_ == PetState::PhysReact",
+      "verified": false,
+      "snippet": "trigger_shake();"
+    },
+    {
+      "file": "libs/pet_core/src/engine/pet_engine.cpp",
+      "expected_line": 427,
+      "actual_lines": [
+        447
+      ],
+      "needle": "kPetNuzzlePitchDeg + std::sin",
+      "verified": false,
+      "snippet": "if (state_timer_s_ <= 0.0f) {"
+    },
+    {
+      "file": "libs/pet_core/src/engine/pet_engine.cpp",
+      "expected_line": 513,
+      "actual_lines": [
+        404,
+        417
+      ],
+      "needle": "motion_target_.yaw_deg = std::sin",
+      "verified": false,
+      "snippet": "if (state_timer_s_ >= cfg::kYawnDurationS) {"
+    },
+    {
+      "file": "libs/pet_core/src/engine/pet_engine.cpp",
+      "expected_line": 551,
+      "actual_lines": [],
+      "needle": "motion_target_.pitch_deg = 16.0f",
+      "verified": false,
+      "snippet": "if (activity_ctx_.pending_sound != SoundCue::None) {"
+    },
+    {
+      "file": "libs/pet_core/src/engine/pet_engine.cpp",
+      "expected_line": 622,
+      "actual_lines": [
+        645,
+        646,
+        649
+      ],
+      "needle": "substeps",
+      "verified": false,
+      "snippet": "const float u = blink_phase_s_ / 0.19f;"
+    },
+    {
+      "file": "libs/pet_core/src/engine/pet_engine.cpp",
+      "expected_line": 673,
+      "actual_lines": [
+        702
+      ],
+      "needle": "render_creature_sdf",
+      "verified": false,
+      "snippet": "phys_react_,"
+    },
+    {
+      "file": "libs/pet_core/src/motion/motion_mapper.cpp",
+      "expected_line": 184,
+      "actual_lines": [
+        206
+      ],
+      "needle": "torque_enable = !stall_active_",
+      "verified": false,
+      "snippet": "std::fabs(pitch_deg_ - safe_pitch_target) < 0.8f &&"
+    },
+    {
+      "file": "libs/pet_core/src/lighting/halo_light_mapper.cpp",
+      "expected_line": 65,
+      "actual_lines": [
+        65,
+        66,
+        67
+      ],
+      "needle": "std::floor",
+      "verified": true,
+      "snippet": "px.r = static_cast<uint8_t>(std::floor(static_cast<float>(px.r) * scale));"
+    },
+    {
+      "file": "libs/pet_core/src/gfx/blitter_sw.cpp",
+      "expected_line": 104,
+      "actual_lines": [
+        84,
+        112,
+        152,
+        170,
+        177,
+        205,
+        235,
+        266,
+        302,
+        353,
+        386,
+        409
+      ],
+      "needle": "mark_dirty",
+      "verified": false,
+      "snippet": "constexpr std::size_t kPixels = static_cast<std::size_t>(cfg::kScreenWidth) * cfg::kScreenHeight;"
+    },
+    {
+      "file": "libs/pet_core/src/gfx/blitter_sw.cpp",
+      "expected_line": 380,
+      "actual_lines": [
+        121,
+        198,
+        226,
+        258,
+        294,
+        333,
+        341,
+        342,
+        377,
+        403
+      ],
+      "needle": "std::sqrt",
+      "verified": false,
+      "snippet": "const float falloff = t * t * (1.2f - 0.2f * t);"
+    },
+    {
+      "file": "libs/pet_core/src/dreams/dream_composer.cpp",
+      "expected_line": 179,
+      "actual_lines": [
+        179
+      ],
+      "needle": "std::exp",
+      "verified": true,
+      "snippet": "const float w = std::exp(-(dy * dy) * inv_2s2) * band_gain * shimmer;"
+    },
+    {
+      "file": "libs/pet_core/src/dreams/dream_composer.cpp",
+      "expected_line": 223,
+      "actual_lines": [
+        223
+      ],
+      "needle": "apply_vignette",
+      "verified": true,
+      "snippet": "b.apply_vignette(p.vignette_strength + breath, to565(p.vignette_tint, dim));"
+    },
+    {
+      "file": "libs/pet_core/src/activities/activity_star_catch.cpp",
+      "expected_line": 55,
+      "actual_lines": [],
+      "needle": "21.0f",
+      "verified": false,
+      "snippet": "ctx.motion_target.pitch_deg = catching ? 16.5f : 13.0f;"
+    },
+    {
+      "file": "libs/pet_core/src/activities/activity_star_catch.cpp",
+      "expected_line": 76,
+      "actual_lines": [],
+      "needle": "165.0f",
+      "verified": false,
+      "snippet": "const float star_x = cfg::kScreenCenter + std::sin(ctx.local_time_s * 1.15f) * 113.0f;"
+    },
+    {
+      "file": "libs/pet_core/src/activities/activity_bubbles.cpp",
+      "expected_line": 42,
+      "actual_lines": [],
+      "needle": "12.5f",
+      "verified": false,
+      "snippet": "ctx.motion_target.pitch_deg = 11.5f + std::cos(ctx.local_time_s * 1.3f) * 3.5f;"
+    },
+    {
+      "file": "libs/pet_core/src/activities/activity_fish.cpp",
+      "expected_line": 76,
+      "actual_lines": [],
+      "needle": "368.0f, 404.0f",
+      "verified": false,
+      "snippet": "b.draw_arc(333.0f, 379.0f, 14.0f + std::fmod(ctx.local_time_s * 12.0f, 12.0f), 2.0f, 0.0f, 6.283f, ripple, 110);"
+    },
+    {
+      "file": "libs/pet_core/src/audio/sound_mapper.cpp",
+      "expected_line": 154,
+      "actual_lines": [
+        154
+      ],
+      "needle": "std::pow",
+      "verified": true,
+      "snippet": "const float f = 320.0f + 270.0f * std::pow(u, 1.4f);"
+    },
+    {
+      "file": "libs/pet_core/src/telemetry/telemetry.cpp",
+      "expected_line": 10,
+      "actual_lines": [
+        10
+      ],
+      "needle": "std::snprintf",
+      "verified": true,
+      "snippet": "const int n = std::snprintf("
+    },
+    {
+      "file": "tests/test_pet_core.cpp",
+      "expected_line": 154,
+      "actual_lines": [
+        154,
+        158,
+        362
+      ],
+      "needle": "kPitchSoftMaxDeg",
+      "verified": true,
+      "snippet": "EXPECT_LE(out.commanded_pitch_deg, pet::cfg::kPitchSoftMaxDeg + 1e-4f);"
+    },
+    {
+      "file": "tests/test_pet_core.cpp",
+      "expected_line": 343,
+      "actual_lines": [
+        19,
+        24,
+        41,
+        343,
+        355
+      ],
+      "needle": "g_track_allocs",
+      "verified": true,
+      "snippet": "g_track_allocs.store(true, std::memory_order_relaxed);"
+    }
+  ]
+}

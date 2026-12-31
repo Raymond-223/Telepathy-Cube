@@ -1,0 +1,1547 @@
+{
+  "project": "Telepathy-Cube (Route A — EVT Order-Ready)",
+  "revision": "— synced with mech_cad #68 JSON, ee_bom #66/#67 & coordinator #64",
+  "baseline_assumptions_mm": {
+    "cube_w": 72.0,
+    "cube_h": 72.0,
+    "cube_d": 58.0,
+    "fillet_r": 8.0,
+    "wall": 2.4,
+    "glass_w": 55.6,
+    "glass_h": 55.6,
+    "glass_r": 5.0,
+    "glass_t": 1.2,
+    "amoled_bare_t_est": 1.6,
+    "amoled_cad_env_t": 2.8,
+    "base_d": 82.0,
+    "base_h": 34.0,
+    "steel_od": 81.6,
+    "steel_t": 4.0,
+    "steel_plate_stl_g": 162.5,
+    "total_mass_stl_g": 430.0,
+    "silicone_ring_id_od_t": [
+      74.0,
+      81.6,
+      1.2
+    ],
+    "fastener_r_mm": 34.0,
+    "fastener_angles_deg": [
+      15.0,
+      135.0,
+      255.0
+    ],
+    "ring_acrylic_id_od": [
+      56.0,
+      81.2
+    ],
+    "ring_pcb_id_od": [
+      46.0,
+      76.4
+    ],
+    "usbc_center_z": 12.6,
+    "usbc_pocket_cad_mm": [
+      15.0,
+      9.2,
+      3.5
+    ],
+    "pitch_range_deg": [
+      -10.0,
+      22.0
+    ],
+    "pitch_rear_offset_mm": 8.0,
+    "neck_clearance_mm": 12.799999999999997,
+    "shell_top_mm": 118.8,
+    "tabletop_total_height_mm": 120.0,
+    "yaw_slot_r_mm": 26.5,
+    "yaw_slot_w_mm": 5.8,
+    "harness_min_bend_radius_mm": 7.21,
+    "harness_evt_6c_thin_od_mm": 3.21,
+    "harness_mp_4c_thin_od_mm": 2.6,
+    "harness_cad_conservative_od_mm": 3.6
+  },
+  "draft_and_shrinkage_impact": {
+    "rear_shell_58mm_1p0deg_per_side_mm": 1.012,
+    "rear_shell_58mm_1p5deg_per_side_mm": 1.519,
+    "rear_shell_58mm_2p0deg_per_side_mm": 2.025,
+    "base_shell_34mm_1p5deg_per_side_mm": 0.89,
+    "base_top_slot_2p2mm_1p5deg_2sides_mm": 0.115,
+    "abs_shrinkage_on_72mm_0p6pct_mm": 0.432,
+    "pcabs_shrinkage_on_82mm_0p6pct_mm": 0.492,
+    "pmma_shrinkage_on_81p2mm_0p5pct_mm": 0.406
+  },
+  "tolerance_chains": [
+    {
+      "id": "C1A_GLASS_XY",
+      "title": "前盖板玻璃与前壳开口单边间隙 (XY 齐平缝, 玻璃 55.6×55.6)",
+      "unit": "mm",
+      "spec_lsl": 0.05,
+      "spec_usl": 0.6,
+      "spec_note": "MP 含确定性 1.5° 拔模后名义 0.237mm；RSS PASS (Cpk 1.67)；WC 下限 0.047 仅差 0.003mm（直壁滑块可 WC PASS）",
+      "nominal": 0.3,
+      "nominal_evt": 0.3,
+      "nominal_mp": 0.237,
+      "contributors": [
+        {
+          "name": "前壳内开口单边尺寸 (半宽, 开口56.20)",
+          "dir": 1,
+          "nom_evt": 28.1,
+          "nom_mp": 28.1,
+          "tol_evt": 0.2,
+          "tol_mp": 0.08,
+          "note": "对齐 mech_cad 55.6×55.6；单边名义留 0.30mm"
+        },
+        {
+          "name": "盖板玻璃外形单边尺寸 (半宽, 55.60/2)",
+          "dir": -1,
+          "nom_evt": 27.8,
+          "nom_mp": 27.8,
+          "tol_evt": 0.05,
+          "tol_mp": 0.05,
+          "note": "2.5D强化玻璃CNC精雕±0.05"
+        },
+        {
+          "name": "装配居中偏心度 (靠边偏置)",
+          "dir": -1,
+          "nom_evt": 0.0,
+          "nom_mp": 0.0,
+          "tol_evt": 0.12,
+          "tol_mp": 0.06,
+          "note": "EVT手工对位; MP定位治具"
+        },
+        {
+          "name": "MP 拔模斜度单向收窄 (2.4mm×1.5°)",
+          "dir": -1,
+          "nom_evt": 0.0,
+          "nom_mp": 0.063,
+          "tol_evt": 0.0,
+          "tol_mp": 0.0,
+          "note": "确定性单侧减量(-0.063mm仅MP)"
+        }
+      ],
+      "evt": {
+        "nominal": 0.3,
+        "wc_half": 0.37,
+        "wc_min": -0.07,
+        "wc_max": 0.67,
+        "wc_status": "FAIL",
+        "rss_3s": 0.239,
+        "rss_min": 0.061,
+        "rss_max": 0.539,
+        "rss_status": "PASS",
+        "bender_1p5_half": 0.358,
+        "bender_status": "FAIL",
+        "sigma_mm": 0.0795,
+        "cpk": 1.05,
+        "yield_pct": 99.909,
+        "defect_ppm": 913.0,
+        "p_below_lsl_pct": 0.083,
+        "p_above_usl_pct": 0.008
+      },
+      "mp": {
+        "nominal": 0.237,
+        "wc_half": 0.19,
+        "wc_min": 0.047,
+        "wc_max": 0.427,
+        "wc_status": "FAIL",
+        "rss_3s": 0.112,
+        "rss_min": 0.125,
+        "rss_max": 0.349,
+        "rss_status": "PASS",
+        "bender_1p5_half": 0.168,
+        "bender_status": "PASS",
+        "sigma_mm": 0.0373,
+        "cpk": 1.67,
+        "yield_pct": 100.0,
+        "defect_ppm": 0.0,
+        "p_below_lsl_pct": 0.0,
+        "p_above_usl_pct": 0.0
+      },
+      "extra": {
+        "target_ideal_mm": [
+          0.15,
+          0.35
+        ],
+        "draft_loss_mp_per_side_mm": 0.063
+      }
+    },
+    {
+      "id": "C1B_GLASS_Z_STEP",
+      "title": "前盖板玻璃与前壳前沿 Z 向齐平台阶 (DFM 偏置微凹 +0.12mm)",
+      "unit": "mm",
+      "spec_lsl": -0.1,
+      "spec_usl": 0.35,
+      "spec_note": "正=微凹，负=凸出刮手；加深至 1.57mm 后 MP RSS PASS (Cpk 1.77)",
+      "nominal": 0.12,
+      "nominal_evt": 0.12,
+      "nominal_mp": 0.12,
+      "contributors": [
+        {
+          "name": "前壳台阶承面深度 (1.45加深至1.57)",
+          "dir": 1,
+          "nom_evt": 1.57,
+          "nom_mp": 1.57,
+          "tol_evt": 0.18,
+          "tol_mp": 0.07,
+          "note": "偏置+0.12mm微凹对齐[-0.10,+0.35]中心"
+        },
+        {
+          "name": "VHB/点胶胶层压缩后厚度",
+          "dir": -1,
+          "nom_evt": 0.25,
+          "nom_mp": 0.25,
+          "tol_evt": 0.08,
+          "tol_mp": 0.04,
+          "note": ""
+        },
+        {
+          "name": "盖板玻璃厚度",
+          "dir": -1,
+          "nom_evt": 1.2,
+          "nom_mp": 1.2,
+          "tol_evt": 0.05,
+          "tol_mp": 0.05,
+          "note": ""
+        },
+        {
+          "name": "前壳前端面平面度翘曲",
+          "dir": 1,
+          "nom_evt": 0.0,
+          "nom_mp": 0.0,
+          "tol_evt": 0.18,
+          "tol_mp": 0.08,
+          "note": ""
+        }
+      ],
+      "evt": {
+        "nominal": 0.12,
+        "wc_half": 0.49,
+        "wc_min": -0.37,
+        "wc_max": 0.61,
+        "wc_status": "FAIL",
+        "rss_3s": 0.271,
+        "rss_min": -0.151,
+        "rss_max": 0.391,
+        "rss_status": "FAIL",
+        "bender_1p5_half": 0.407,
+        "bender_status": "FAIL",
+        "sigma_mm": 0.0905,
+        "cpk": 0.81,
+        "yield_pct": 98.696,
+        "defect_ppm": 13042.0,
+        "p_below_lsl_pct": 0.753,
+        "p_above_usl_pct": 0.552
+      },
+      "mp": {
+        "nominal": 0.12,
+        "wc_half": 0.24,
+        "wc_min": -0.12,
+        "wc_max": 0.36,
+        "wc_status": "FAIL",
+        "rss_3s": 0.124,
+        "rss_min": -0.004,
+        "rss_max": 0.244,
+        "rss_status": "PASS",
+        "bender_1p5_half": 0.186,
+        "bender_status": "PASS",
+        "sigma_mm": 0.0414,
+        "cpk": 1.77,
+        "yield_pct": 100.0,
+        "defect_ppm": 0.0,
+        "p_below_lsl_pct": 0.0,
+        "p_above_usl_pct": 0.0
+      },
+      "extra": {
+        "naive_nominal_0p00_check": {
+          "mp_cpk": 0.81,
+          "mp_rss_status": "FAIL"
+        }
+      }
+    },
+    {
+      "id": "C1C_SCREEN_CRUSH",
+      "title": "盖板玻璃底面至裸屏背支撑余量 (裸玻璃 1.60mm / CAD 包络 2.80mm)",
+      "unit": "mm",
+      "spec_lsl": 0.15,
+      "spec_usl": 0.9,
+      "spec_note": ">0.15mm 防顶碎 AMOLED；待供应商 DXF 核实 1.60 vs 2.80mm",
+      "nominal": 0.5,
+      "nominal_evt": 0.5,
+      "nominal_mp": 0.5,
+      "contributors": [
+        {
+          "name": "前壳玻璃台阶至屏托架底面距 (按裸玻璃1.60设)",
+          "dir": 1,
+          "nom_evt": 3.25,
+          "nom_mp": 3.25,
+          "tol_evt": 0.2,
+          "tol_mp": 0.08,
+          "note": "若用CAD保守2.80mm则台阶须增至4.45mm"
+        },
+        {
+          "name": "VHB 胶厚 (抬高玻璃基准)",
+          "dir": 1,
+          "nom_evt": 0.25,
+          "nom_mp": 0.25,
+          "tol_evt": 0.08,
+          "tol_mp": 0.04,
+          "note": ""
+        },
+        {
+          "name": "盖板玻璃厚度",
+          "dir": -1,
+          "nom_evt": 1.2,
+          "nom_mp": 1.2,
+          "tol_evt": 0.05,
+          "tol_mp": 0.05,
+          "note": ""
+        },
+        {
+          "name": "OCA 全贴合光学胶厚",
+          "dir": -1,
+          "nom_evt": 0.2,
+          "nom_mp": 0.2,
+          "tol_evt": 0.03,
+          "tol_mp": 0.02,
+          "note": ""
+        },
+        {
+          "name": "1.75\" AMOLED 裸玻璃典型厚 (待DXF)",
+          "dir": -1,
+          "nom_evt": 1.6,
+          "nom_mp": 1.6,
+          "tol_evt": 0.15,
+          "tol_mp": 0.15,
+          "note": "CAD保守含背架2.80mm"
+        }
+      ],
+      "evt": {
+        "nominal": 0.5,
+        "wc_half": 0.51,
+        "wc_min": -0.01,
+        "wc_max": 1.01,
+        "wc_status": "FAIL",
+        "rss_3s": 0.269,
+        "rss_min": 0.231,
+        "rss_max": 0.769,
+        "rss_status": "PASS",
+        "bender_1p5_half": 0.403,
+        "bender_status": "FAIL",
+        "sigma_mm": 0.0896,
+        "cpk": 1.3,
+        "yield_pct": 99.995,
+        "defect_ppm": 51.0,
+        "p_below_lsl_pct": 0.005,
+        "p_above_usl_pct": 0.0
+      },
+      "mp": {
+        "nominal": 0.5,
+        "wc_half": 0.34,
+        "wc_min": 0.16,
+        "wc_max": 0.84,
+        "wc_status": "PASS",
+        "rss_3s": 0.183,
+        "rss_min": 0.317,
+        "rss_max": 0.683,
+        "rss_status": "PASS",
+        "bender_1p5_half": 0.274,
+        "bender_status": "PASS",
+        "sigma_mm": 0.0609,
+        "cpk": 1.92,
+        "yield_pct": 100.0,
+        "defect_ppm": 0.0,
+        "p_below_lsl_pct": 0.0,
+        "p_above_usl_pct": 0.0
+      },
+      "extra": {
+        "amoled_bare_cell_est_mm": 1.6,
+        "amoled_cad_envelope_mm": 2.8,
+        "required_ledge_if_cad_2p8_mm": 4.45
+      }
+    },
+    {
+      "id": "C2A_TOF_AIRGAP",
+      "title": "VL53L5CX 气隙 (整改: 盖板背面→压紧双腔Poron垫→窄条子板 2层基准!)",
+      "unit": "mm",
+      "spec_lsl": 0.05,
+      "spec_usl": 0.8,
+      "spec_note": "加装 0.8mm 隔墙双腔 Poron 隔光垫后，ST AN5856 允许气隙 [0.05, 0.80 mm]：EVT Cpk=2.24 / MP Cpk=2.59，WC/RSS 全部由 FAIL 翻为 PASS！",
+      "nominal": 0.35,
+      "nominal_evt": 0.35,
+      "nominal_mp": 0.35,
+      "contributors": [
+        {
+          "name": "双腔 Poron 隔光垫压紧后厚 (自由2.20压0.30→1.90)",
+          "dir": 1,
+          "nom_evt": 1.9,
+          "nom_mp": 1.9,
+          "tol_evt": 0.08,
+          "tol_mp": 0.05,
+          "note": "直接垫在盖板背面与14×6.2窄条子板之间，砍掉5层跨壳公差！"
+        },
+        {
+          "name": "VL53L5CX 封装总高 (ST 手册 1.50±0.10)",
+          "dir": -1,
+          "nom_evt": 1.5,
+          "nom_mp": 1.5,
+          "tol_evt": 0.1,
+          "tol_mp": 0.1,
+          "note": ""
+        },
+        {
+          "name": "SMT 回流焊锡 standoff 高度 (窄条子板面)",
+          "dir": -1,
+          "nom_evt": 0.05,
+          "nom_mp": 0.05,
+          "tol_evt": 0.04,
+          "tol_mp": 0.03,
+          "note": "LGA-16 回流塌陷波动"
+        }
+      ],
+      "evt": {
+        "nominal": 0.35,
+        "wc_half": 0.22,
+        "wc_min": 0.13,
+        "wc_max": 0.57,
+        "wc_status": "PASS",
+        "rss_3s": 0.134,
+        "rss_min": 0.216,
+        "rss_max": 0.484,
+        "rss_status": "PASS",
+        "bender_1p5_half": 0.201,
+        "bender_status": "PASS",
+        "sigma_mm": 0.0447,
+        "cpk": 2.24,
+        "yield_pct": 100.0,
+        "defect_ppm": 0.0,
+        "p_below_lsl_pct": 0.0,
+        "p_above_usl_pct": 0.0
+      },
+      "mp": {
+        "nominal": 0.35,
+        "wc_half": 0.18,
+        "wc_min": 0.17,
+        "wc_max": 0.53,
+        "wc_status": "PASS",
+        "rss_3s": 0.116,
+        "rss_min": 0.234,
+        "rss_max": 0.466,
+        "rss_status": "PASS",
+        "bender_1p5_half": 0.174,
+        "bender_status": "PASS",
+        "sigma_mm": 0.0386,
+        "cpk": 2.59,
+        "yield_pct": 100.0,
+        "defect_ppm": 0.0,
+        "p_below_lsl_pct": 0.0,
+        "p_above_usl_pct": 0.0
+      },
+      "extra": {
+        "v32_old_7layer_fail_ref": {
+          "evt_cpk": 0.31,
+          "mp_cpk": 0.49,
+          "evt_wc": [
+            -0.47,
+            1.07
+          ]
+        },
+        "without_gasket_strict_usl_0p40_note": "名义气隙 0.35mm（不含焊锡 standoff 为 0.40mm 对齐 CAD），即使无垫亦贴近 0.40；带双腔垫彻底阻断 Tx/Rx 横向串扰。",
+        "tof_subboard_mm": [
+          14.0,
+          6.2,
+          1.0
+        ],
+        "poron_gasket_mm": [
+          10.2,
+          5.2,
+          2.2,
+          1.9,
+          0.8
+        ]
+      }
+    },
+    {
+      "id": "C2B_TOF_XY_ALIGN",
+      "title": "VL53L5CX 光轴与盖板 8.5×5.0 视窗单边对准偏差 (XY, 窄条子板+AN5856 0.63/0.45)",
+      "unit": "mm",
+      "spec_lsl": -0.5,
+      "spec_usl": 0.5,
+      "spec_note": "AN5856 (0.63/0.45 + h_ag=0.40, t=1.20) Snell 单窗 7.37×3.68 / 空气保守 7.91×4.30 → 统一窗 8.5×5.0mm 稳过！",
+      "nominal": 0.0,
+      "nominal_evt": 0.0,
+      "nominal_mp": 0.0,
+      "contributors": [
+        {
+          "name": "VL53L5CX SMT 贴片偏移",
+          "dir": 1,
+          "nom_evt": 0.0,
+          "nom_mp": 0.0,
+          "tol_evt": 0.1,
+          "tol_mp": 0.08,
+          "note": ""
+        },
+        {
+          "name": "窄条子板外形→芯片定位",
+          "dir": 1,
+          "nom_evt": 0.0,
+          "nom_mp": 0.0,
+          "tol_evt": 0.1,
+          "tol_mp": 0.08,
+          "note": "14×6.2mm 小板精铣定位"
+        },
+        {
+          "name": "子板→Poron 垫→盖板玻璃对位治具",
+          "dir": 1,
+          "nom_evt": 0.0,
+          "nom_mp": 0.0,
+          "tol_evt": 0.18,
+          "tol_mp": 0.1,
+          "note": "取消M2螺柱游隙跨壳累积！"
+        },
+        {
+          "name": "盖板 IR 黑油墨丝印套准偏差",
+          "dir": 1,
+          "nom_evt": 0.0,
+          "nom_mp": 0.0,
+          "tol_evt": 0.15,
+          "tol_mp": 0.1,
+          "note": ""
+        }
+      ],
+      "evt": {
+        "nominal": 0.0,
+        "wc_half": 0.53,
+        "wc_min": -0.53,
+        "wc_max": 0.53,
+        "wc_status": "FAIL",
+        "rss_3s": 0.274,
+        "rss_min": -0.274,
+        "rss_max": 0.274,
+        "rss_status": "PASS",
+        "bender_1p5_half": 0.411,
+        "bender_status": "PASS",
+        "sigma_mm": 0.0912,
+        "cpk": 1.83,
+        "yield_pct": 100.0,
+        "defect_ppm": 0.0,
+        "p_below_lsl_pct": 0.0,
+        "p_above_usl_pct": 0.0
+      },
+      "mp": {
+        "nominal": 0.0,
+        "wc_half": 0.36,
+        "wc_min": -0.36,
+        "wc_max": 0.36,
+        "wc_status": "PASS",
+        "rss_3s": 0.181,
+        "rss_min": -0.181,
+        "rss_max": 0.181,
+        "rss_status": "PASS",
+        "bender_1p5_half": 0.272,
+        "bender_status": "PASS",
+        "sigma_mm": 0.0604,
+        "cpk": 2.76,
+        "yield_pct": 100.0,
+        "defect_ppm": 0.0,
+        "p_below_lsl_pct": 0.0,
+        "p_above_usl_pct": 0.0
+      },
+      "extra": {
+        "an5856_gap_0p40_t1p20": {
+          "air_gap_mm": 0.4,
+          "glass_t_mm": 1.2,
+          "tilt_tol_deg": 2.0,
+          "snell_n1p51": {
+            "tx_rect_mm": [
+              2.55,
+              2.68
+            ],
+            "rx_rect_mm": [
+              2.19,
+              2.32
+            ],
+            "bridge_gap_dual_mm": 1.63,
+            "single_oval_no_tol_mm": [
+              6.37,
+              2.68
+            ],
+            "single_oval_plus_0p5_tol_mm": [
+              7.37,
+              3.68
+            ]
+          },
+          "conservative_air_equiv_ee_bom": {
+            "tx_rect_mm": [
+              3.09,
+              3.3
+            ],
+            "rx_rect_mm": [
+              2.73,
+              2.94
+            ],
+            "bridge_gap_dual_mm": 1.09,
+            "single_oval_no_tol_mm": [
+              6.91,
+              3.3
+            ],
+            "single_oval_plus_0p5_tol_mm": [
+              7.91,
+              4.3
+            ]
+          }
+        },
+        "unified_recommended_window_mm": [
+          8.5,
+          5.0
+        ]
+      }
+    },
+    {
+      "id": "C3_PITCH_CLEARANCE",
+      "title": "Pitch 扩幅 -10°/+22° 最低角点距底座顶面间隙 (: neck=12.8mm, 桌面总高120.0)",
+      "unit": "mm",
+      "spec_lsl": 2.0,
+      "spec_usl": null,
+      "spec_note": "扩至 +22° 彻底消除 PetNuzzle(19.7°)/StarCatch(21.0°) 削顶，全行程间隙仍 ≥4.5mm (WC)！",
+      "nominal": 7.348,
+      "nominal_evt": 7.348,
+      "nominal_mp": 7.348,
+      "contributors": [
+        {
+          "name": "名义最小几何间隙 (neck=12.8, piv_rear=8.0)",
+          "dir": 1,
+          "nom_evt": 7.348,
+          "nom_mp": 7.348,
+          "tol_evt": 0.0,
+          "tol_mp": 0.0,
+          "note": "-10°=7.644mm / +22°=7.348mm (CAD BVHTree 最小=6.43mm)"
+        },
+        {
+          "name": "底座顶壳高度/平面度公差",
+          "dir": -1,
+          "nom_evt": 0.0,
+          "nom_mp": 0.0,
+          "tol_evt": 0.22,
+          "tol_mp": 0.09,
+          "note": ""
+        },
+        {
+          "name": "Yaw 转盘与薄壁轴承轴向窜动",
+          "dir": -1,
+          "nom_evt": 0.0,
+          "nom_mp": 0.0,
+          "tol_evt": 0.25,
+          "tol_mp": 0.12,
+          "note": ""
+        },
+        {
+          "name": "U 型颈架高度公差",
+          "dir": -1,
+          "nom_evt": 0.0,
+          "nom_mp": 0.0,
+          "tol_evt": 0.22,
+          "tol_mp": 0.09,
+          "note": ""
+        },
+        {
+          "name": "Pitch 角度误差下探 (37mm×sin1.5° EVT / 0.8° MP)",
+          "dir": -1,
+          "nom_evt": 0.0,
+          "nom_mp": 0.0,
+          "tol_evt": 0.97,
+          "tol_mp": 0.52,
+          "note": ""
+        },
+        {
+          "name": "头部底面圆角外廓/分型毛刺",
+          "dir": -1,
+          "nom_evt": 0.0,
+          "nom_mp": 0.0,
+          "tol_evt": 0.2,
+          "tol_mp": 0.08,
+          "note": ""
+        }
+      ],
+      "evt": {
+        "nominal": 7.348,
+        "wc_half": 1.86,
+        "wc_min": 5.488,
+        "wc_max": 9.208,
+        "wc_status": "PASS",
+        "rss_3s": 1.068,
+        "rss_min": 6.28,
+        "rss_max": 8.416,
+        "rss_status": "PASS",
+        "bender_1p5_half": 1.602,
+        "bender_status": "PASS",
+        "sigma_mm": 0.3559,
+        "cpk": 5.01,
+        "yield_pct": 100.0,
+        "defect_ppm": 0.0,
+        "p_below_lsl_pct": 0.0,
+        "p_above_usl_pct": 0.0
+      },
+      "mp": {
+        "nominal": 7.348,
+        "wc_half": 0.9,
+        "wc_min": 6.448,
+        "wc_max": 8.248,
+        "wc_status": "PASS",
+        "rss_3s": 0.554,
+        "rss_min": 6.794,
+        "rss_max": 7.902,
+        "rss_status": "PASS",
+        "bender_1p5_half": 0.832,
+        "bender_status": "PASS",
+        "sigma_mm": 0.1848,
+        "cpk": 9.65,
+        "yield_pct": 100.0,
+        "defect_ppm": 0.0,
+        "p_below_lsl_pct": 0.0,
+        "p_above_usl_pct": 0.0
+      },
+      "extra": {
+        "pitch_range_deg": [
+          -10.0,
+          22.0
+        ],
+        "minus10_min_gap_mm": 7.644,
+        "plus22_min_gap_mm": 7.348,
+        "cad_bvh_head_vs_base_min_mm": 6.43,
+        "cad_bvh_pitch_servo_vs_neck_min_mm": 1.05
+      }
+    },
+    {
+      "id": "C4_YAW_SLOT_WIDTH",
+      "title": "底座 Yaw 偏心弧形槽净宽 (薄壁 EVT 6芯 2×26+4×30, Φ3.21±0.25mm)",
+      "unit": "mm",
+      "spec_lsl": 1.5,
+      "spec_usl": null,
+      "spec_note": "薄壁 EVT 6芯 (Cpk 3.33) / MP 4芯 (Cpk 6.30) / CAD 保守 3.6mm (Cpk 2.33) 全 PASS！CAD 最小弯折半径已提至 7.21mm (≥6.0mm PASS)！",
+      "nominal": 2.59,
+      "nominal_evt": 2.59,
+      "nominal_mp": 2.475,
+      "contributors": [
+        {
+          "name": "设计槽宽 (R=26.5, ±70°)",
+          "dir": 1,
+          "nom_evt": 5.8,
+          "nom_mp": 5.8,
+          "tol_evt": 0.22,
+          "tol_mp": 0.08,
+          "note": ""
+        },
+        {
+          "name": "MP 双侧拔模单向收窄 (2.2mm×1.5°×2)",
+          "dir": -1,
+          "nom_evt": 0.0,
+          "nom_mp": 0.115,
+          "tol_evt": 0.0,
+          "tol_mp": 0.0,
+          "note": "确定性单侧减量(-0.115mm仅MP)"
+        },
+        {
+          "name": "动静件同轴度/径向跳动折减",
+          "dir": -1,
+          "nom_evt": 0.0,
+          "nom_mp": 0.0,
+          "tol_evt": 0.3,
+          "tol_mp": 0.12,
+          "note": ""
+        },
+        {
+          "name": "EVT 6芯薄壁混粗线束 (2×26+4×30)",
+          "dir": -1,
+          "nom_evt": 3.21,
+          "nom_mp": 3.21,
+          "tol_evt": 0.25,
+          "tol_mp": 0.25,
+          "note": "MP 4芯更细(Φ2.60, Cpk 6.30)！禁采厚壁4.21mm线！"
+        },
+        {
+          "name": "注塑毛刺/分型线/支撑残留",
+          "dir": -1,
+          "nom_evt": 0.0,
+          "nom_mp": 0.0,
+          "tol_evt": 0.15,
+          "tol_mp": 0.05,
+          "note": ""
+        }
+      ],
+      "evt": {
+        "nominal": 2.59,
+        "wc_half": 0.92,
+        "wc_min": 1.67,
+        "wc_max": 3.51,
+        "wc_status": "PASS",
+        "rss_3s": 0.473,
+        "rss_min": 2.117,
+        "rss_max": 3.063,
+        "rss_status": "PASS",
+        "bender_1p5_half": 0.709,
+        "bender_status": "PASS",
+        "sigma_mm": 0.1576,
+        "cpk": 2.31,
+        "yield_pct": 100.0,
+        "defect_ppm": 0.0,
+        "p_below_lsl_pct": 0.0,
+        "p_above_usl_pct": 0.0
+      },
+      "mp": {
+        "nominal": 2.475,
+        "wc_half": 0.5,
+        "wc_min": 1.975,
+        "wc_max": 2.975,
+        "wc_status": "PASS",
+        "rss_3s": 0.293,
+        "rss_min": 2.182,
+        "rss_max": 2.768,
+        "rss_status": "PASS",
+        "bender_1p5_half": 0.439,
+        "bender_status": "PASS",
+        "sigma_mm": 0.0976,
+        "cpk": 3.33,
+        "yield_pct": 100.0,
+        "defect_ppm": 0.0,
+        "p_below_lsl_pct": 0.0,
+        "p_above_usl_pct": 0.0
+      },
+      "extra": {
+        "harness_variants_matrix": {
+          "MP_4c_thin_2x26_2x30": {
+            "od_mm": 2.6,
+            "evt_nom": 3.2,
+            "mp_nom": 3.085,
+            "evt_wc_min": 2.33,
+            "evt_rss_min": 2.752,
+            "evt_cpk": 3.79,
+            "evt_status": "PASS",
+            "mp_wc_min": 2.635,
+            "mp_rss_min": 2.833,
+            "mp_cpk": 6.3,
+            "mp_status": "PASS"
+          },
+          "EVT_6c_thin_2x26_4x30": {
+            "od_mm": 3.21,
+            "evt_nom": 2.59,
+            "mp_nom": 2.475,
+            "evt_wc_min": 1.67,
+            "evt_rss_min": 2.117,
+            "evt_cpk": 2.31,
+            "evt_status": "PASS",
+            "mp_wc_min": 1.975,
+            "mp_rss_min": 2.182,
+            "mp_cpk": 3.33,
+            "mp_status": "PASS"
+          },
+          "CAD_6c_conservative_3p6": {
+            "od_mm": 3.6,
+            "evt_nom": 2.2,
+            "mp_nom": 2.085,
+            "evt_wc_min": 1.33,
+            "evt_rss_min": 1.752,
+            "evt_cpk": 1.56,
+            "evt_status": "PASS",
+            "mp_wc_min": 1.635,
+            "mp_rss_min": 1.833,
+            "mp_cpk": 2.33,
+            "mp_status": "PASS"
+          },
+          "BANNED_6c_thick_4p21": {
+            "od_mm": 4.21,
+            "evt_nom": 1.59,
+            "mp_nom": 1.475,
+            "evt_wc_min": 0.67,
+            "evt_rss_min": 1.117,
+            "evt_cpk": 0.19,
+            "evt_status": "FAIL",
+            "mp_wc_min": 0.975,
+            "mp_rss_min": 1.182,
+            "mp_cpk": -0.09,
+            "mp_status": "FAIL"
+          }
+        },
+        "cad_harness_min_bend_radius_mm": 7.21,
+        "cad_harness_passes_R_ge_6mm": true,
+        "slot_draft_loss_mp_2sides_mm": 0.115
+      }
+    },
+    {
+      "id": "C5A_SPLINE_COAX",
+      "title": "STS3032 25T 花键输出轴与 6706 轴承同轴度 (径向, 座孔已收紧 R=18.56)",
+      "unit": "mm",
+      "spec_lsl": -0.35,
+      "spec_usl": 0.35,
+      "spec_note": "双点支撑同轴度 ≤±0.35mm；EVT 须用立式热熔治具+GD&T浮动通孔(Φ2.50)；25T 每错 1 齿=14.4°！",
+      "nominal": 0.0,
+      "nominal_evt": 0.0,
+      "nominal_mp": 0.0,
+      "contributors": [
+        {
+          "name": "STS3032 安装耳→输出轴中心距偏差",
+          "dir": 1,
+          "nom_evt": 0.0,
+          "nom_mp": 0.0,
+          "tol_evt": 0.12,
+          "tol_mp": 0.12,
+          "note": ""
+        },
+        {
+          "name": "舵机安装孔 (M2) 位置游隙",
+          "dir": 1,
+          "nom_evt": 0.0,
+          "nom_mp": 0.0,
+          "tol_evt": 0.18,
+          "tol_mp": 0.1,
+          "note": ""
+        },
+        {
+          "name": "支架/底座孔系位置误差",
+          "dir": 1,
+          "nom_evt": 0.0,
+          "nom_mp": 0.0,
+          "tol_evt": 0.25,
+          "tol_mp": 0.08,
+          "note": ""
+        },
+        {
+          "name": "25T 金属花键与舵盘偏摆",
+          "dir": 1,
+          "nom_evt": 0.0,
+          "nom_mp": 0.0,
+          "tol_evt": 0.08,
+          "tol_mp": 0.08,
+          "note": ""
+        },
+        {
+          "name": "M2 热熔铜螺母偏心/倾斜",
+          "dir": 1,
+          "nom_evt": 0.0,
+          "nom_mp": 0.0,
+          "tol_evt": 0.2,
+          "tol_mp": 0.06,
+          "note": "EVT手工±1.5°; MP治具±0.3°"
+        }
+      ],
+      "evt": {
+        "nominal": 0.0,
+        "wc_half": 0.83,
+        "wc_min": -0.83,
+        "wc_max": 0.83,
+        "wc_status": "FAIL",
+        "rss_3s": 0.395,
+        "rss_min": -0.395,
+        "rss_max": 0.395,
+        "rss_status": "FAIL",
+        "bender_1p5_half": 0.592,
+        "bender_status": "FAIL",
+        "sigma_mm": 0.1315,
+        "cpk": 0.89,
+        "yield_pct": 99.221,
+        "defect_ppm": 7791.0,
+        "p_below_lsl_pct": 0.39,
+        "p_above_usl_pct": 0.39
+      },
+      "mp": {
+        "nominal": 0.0,
+        "wc_half": 0.44,
+        "wc_min": -0.44,
+        "wc_max": 0.44,
+        "wc_status": "FAIL",
+        "rss_3s": 0.202,
+        "rss_min": -0.202,
+        "rss_max": 0.202,
+        "rss_status": "PASS",
+        "bender_1p5_half": 0.303,
+        "bender_status": "PASS",
+        "sigma_mm": 0.0673,
+        "cpk": 1.73,
+        "yield_pct": 100.0,
+        "defect_ppm": 0.0,
+        "p_below_lsl_pct": 0.0,
+        "p_above_usl_pct": 0.0
+      },
+      "extra": {
+        "bearing_bore_r_mm": 18.56,
+        "gdt_clearance_hole_evt_mm": 2.5,
+        "gdt_clearance_hole_mp_mm": 2.24,
+        "spline_indexing_step_deg": 14.4
+      }
+    },
+    {
+      "id": "C5B_M2_INSERT_WALL",
+      "title": "M2 热熔铜螺母孔径与凸台最小剩余壁厚",
+      "unit": "mm",
+      "spec_lsl": 1.2,
+      "spec_usl": null,
+      "spec_note": "扣 MP 确定性拔模后仍余 1.493mm (Cpk 3.34 PASS)",
+      "nominal": 1.65,
+      "nominal_evt": 1.65,
+      "nominal_mp": 1.493,
+      "contributors": [
+        {
+          "name": "凸台外径半径 (OD=6.5mm → R=3.25)",
+          "dir": 1,
+          "nom_evt": 3.25,
+          "nom_mp": 3.25,
+          "tol_evt": 0.18,
+          "tol_mp": 0.06,
+          "note": ""
+        },
+        {
+          "name": "盲孔半径 (Φ3.20 → R=1.60)",
+          "dir": -1,
+          "nom_evt": 1.6,
+          "nom_mp": 1.6,
+          "tol_evt": 0.12,
+          "tol_mp": 0.05,
+          "note": ""
+        },
+        {
+          "name": "同心度偏差",
+          "dir": -1,
+          "nom_evt": 0.0,
+          "nom_mp": 0.0,
+          "tol_evt": 0.12,
+          "tol_mp": 0.04,
+          "note": ""
+        },
+        {
+          "name": "MP 凸台外侧拔模 (6mm×1.5°)",
+          "dir": -1,
+          "nom_evt": 0.0,
+          "nom_mp": 0.157,
+          "tol_evt": 0.0,
+          "tol_mp": 0.0,
+          "note": "确定性单侧减量(-0.157mm仅MP)"
+        }
+      ],
+      "evt": {
+        "nominal": 1.65,
+        "wc_half": 0.42,
+        "wc_min": 1.23,
+        "wc_max": 2.07,
+        "wc_status": "PASS",
+        "rss_3s": 0.247,
+        "rss_min": 1.403,
+        "rss_max": 1.897,
+        "rss_status": "PASS",
+        "bender_1p5_half": 0.371,
+        "bender_status": "PASS",
+        "sigma_mm": 0.0825,
+        "cpk": 1.82,
+        "yield_pct": 100.0,
+        "defect_ppm": 0.0,
+        "p_below_lsl_pct": 0.0,
+        "p_above_usl_pct": 0.0
+      },
+      "mp": {
+        "nominal": 1.493,
+        "wc_half": 0.15,
+        "wc_min": 1.343,
+        "wc_max": 1.643,
+        "wc_status": "PASS",
+        "rss_3s": 0.088,
+        "rss_min": 1.405,
+        "rss_max": 1.581,
+        "rss_status": "PASS",
+        "bender_1p5_half": 0.132,
+        "bender_status": "PASS",
+        "sigma_mm": 0.0292,
+        "cpk": 3.34,
+        "yield_pct": 100.0,
+        "defect_ppm": 0.0,
+        "p_below_lsl_pct": 0.0,
+        "p_above_usl_pct": 0.0
+      },
+      "extra": {}
+    },
+    {
+      "id": "C6_USBC_POCKET_WIDTH",
+      "title": "USB-C 沉孔宽度余量 (CAD 15.0×9.2 R3.5 vs 粗编织线 13.6)",
+      "unit": "mm",
+      "spec_lsl": 0.4,
+      "spec_usl": null,
+      "spec_note": "全 3 类插头 WC/RSS 全 PASS (Cpk 2.42 EVT / 4.28 MP)；仍需样线实插核验圆角与插深≤0.4mm缩进",
+      "nominal": 1.4,
+      "nominal_evt": 1.4,
+      "nominal_mp": 1.243,
+      "contributors": [
+        {
+          "name": "CAD 外壳 USB-C 沉孔宽",
+          "dir": 1,
+          "nom_evt": 15.0,
+          "nom_mp": 15.0,
+          "tol_evt": 0.22,
+          "tol_mp": 0.08,
+          "note": ""
+        },
+        {
+          "name": "MP 双侧拔模单向收窄 (3mm×1.5°×2)",
+          "dir": -1,
+          "nom_evt": 0.0,
+          "nom_mp": 0.157,
+          "tol_evt": 0.0,
+          "tol_mp": 0.0,
+          "note": "确定性单侧减量(-0.157mm仅MP)"
+        },
+        {
+          "name": "粗编织线护套最大宽",
+          "dir": -1,
+          "nom_evt": 13.6,
+          "nom_mp": 13.6,
+          "tol_evt": 0.0,
+          "tol_mp": 0.0,
+          "note": ""
+        },
+        {
+          "name": "母座相对外壳居中偏差 (2×单边)",
+          "dir": -1,
+          "nom_evt": 0.0,
+          "nom_mp": 0.0,
+          "tol_evt": 0.35,
+          "tol_mp": 0.18,
+          "note": ""
+        }
+      ],
+      "evt": {
+        "nominal": 1.4,
+        "wc_half": 0.57,
+        "wc_min": 0.83,
+        "wc_max": 1.97,
+        "wc_status": "PASS",
+        "rss_3s": 0.413,
+        "rss_min": 0.987,
+        "rss_max": 1.813,
+        "rss_status": "PASS",
+        "bender_1p5_half": 0.57,
+        "bender_status": "PASS",
+        "sigma_mm": 0.1378,
+        "cpk": 2.42,
+        "yield_pct": 100.0,
+        "defect_ppm": 0.0,
+        "p_below_lsl_pct": 0.0,
+        "p_above_usl_pct": 0.0
+      },
+      "mp": {
+        "nominal": 1.243,
+        "wc_half": 0.26,
+        "wc_min": 0.983,
+        "wc_max": 1.503,
+        "wc_status": "PASS",
+        "rss_3s": 0.197,
+        "rss_min": 1.046,
+        "rss_max": 1.44,
+        "rss_status": "PASS",
+        "bender_1p5_half": 0.26,
+        "bender_status": "PASS",
+        "sigma_mm": 0.0657,
+        "cpk": 4.28,
+        "yield_pct": 100.0,
+        "defect_ppm": 0.0,
+        "p_below_lsl_pct": 0.0,
+        "p_above_usl_pct": 0.0
+      },
+      "extra": {
+        "pocket_compatibility_matrix": {
+          "brief_12x7_old": {
+            "IEC_62680_legacy": {
+              "width_nom_evt_mm": -0.35,
+              "width_nom_mp_mm": -0.507,
+              "width_evt_wc_min_mm": -0.92,
+              "width_mp_wc_min_mm": -0.767,
+              "width_mp_rss_min_mm": -0.704,
+              "width_mp_status": "FAIL",
+              "height_nom_evt_mm": 0.5,
+              "height_nom_mp_mm": 0.343,
+              "height_evt_wc_min_mm": -0.04,
+              "height_mp_wc_min_mm": 0.103,
+              "height_mp_rss_min_mm": 0.164,
+              "height_mp_status": "FAIL"
+            },
+            "IEC_62680_ECN": {
+              "width_nom_evt_mm": -0.85,
+              "width_nom_mp_mm": -1.007,
+              "width_evt_wc_min_mm": -1.42,
+              "width_mp_wc_min_mm": -1.267,
+              "width_mp_rss_min_mm": -1.204,
+              "width_mp_status": "FAIL",
+              "height_nom_evt_mm": 0.0,
+              "height_nom_mp_mm": -0.157,
+              "height_evt_wc_min_mm": -0.54,
+              "height_mp_wc_min_mm": -0.397,
+              "height_mp_rss_min_mm": -0.336,
+              "height_mp_status": "FAIL"
+            },
+            "Thick_Braided": {
+              "width_nom_evt_mm": -1.6,
+              "width_nom_mp_mm": -1.757,
+              "width_evt_wc_min_mm": -2.17,
+              "width_mp_wc_min_mm": -2.017,
+              "width_mp_rss_min_mm": -1.954,
+              "width_mp_status": "FAIL",
+              "height_nom_evt_mm": -0.8,
+              "height_nom_mp_mm": -0.957,
+              "height_evt_wc_min_mm": -1.34,
+              "height_mp_wc_min_mm": -1.197,
+              "height_mp_rss_min_mm": -1.136,
+              "height_mp_status": "FAIL"
+            }
+          },
+          "cad_15x9p2_adopted": {
+            "IEC_62680_legacy": {
+              "width_nom_evt_mm": 2.65,
+              "width_nom_mp_mm": 2.493,
+              "width_evt_wc_min_mm": 2.08,
+              "width_mp_wc_min_mm": 2.233,
+              "width_mp_rss_min_mm": 2.296,
+              "width_mp_status": "PASS",
+              "height_nom_evt_mm": 2.7,
+              "height_nom_mp_mm": 2.543,
+              "height_evt_wc_min_mm": 2.16,
+              "height_mp_wc_min_mm": 2.303,
+              "height_mp_rss_min_mm": 2.364,
+              "height_mp_status": "PASS"
+            },
+            "IEC_62680_ECN": {
+              "width_nom_evt_mm": 2.15,
+              "width_nom_mp_mm": 1.993,
+              "width_evt_wc_min_mm": 1.58,
+              "width_mp_wc_min_mm": 1.733,
+              "width_mp_rss_min_mm": 1.796,
+              "width_mp_status": "PASS",
+              "height_nom_evt_mm": 2.2,
+              "height_nom_mp_mm": 2.043,
+              "height_evt_wc_min_mm": 1.66,
+              "height_mp_wc_min_mm": 1.803,
+              "height_mp_rss_min_mm": 1.864,
+              "height_mp_status": "PASS"
+            },
+            "Thick_Braided": {
+              "width_nom_evt_mm": 1.4,
+              "width_nom_mp_mm": 1.243,
+              "width_evt_wc_min_mm": 0.83,
+              "width_mp_wc_min_mm": 0.983,
+              "width_mp_rss_min_mm": 1.046,
+              "width_mp_status": "PASS",
+              "height_nom_evt_mm": 1.4,
+              "height_nom_mp_mm": 1.243,
+              "height_evt_wc_min_mm": 0.86,
+              "height_mp_wc_min_mm": 1.003,
+              "height_mp_rss_min_mm": 1.064,
+              "height_mp_status": "PASS"
+            }
+          }
+        },
+        "draft_loss_mp_2sides_mm": 0.157
+      }
+    },
+    {
+      "id": "C7_BASE_FLATNESS",
+      "title": "底部纯平 4mm 钢板 + 连续发泡芯硅胶环贴合防翘余量 (: 环宽3.8×1.2mm)",
+      "unit": "mm",
+      "spec_lsl": 0.05,
+      "spec_usl": null,
+      "spec_note": "压缩吸收余量 ≥0.05mm 确保桌面全环贴合零翘脚！同时倾覆实测（-0.5mm内缩+22°质心前偏）达 1.74N@90 / 1.30N@120 [PASS]！",
+      "nominal": 0.213,
+      "nominal_evt": 0.213,
+      "nominal_mp": 0.263,
+      "contributors": [
+        {
+          "name": "双层发泡芯硅胶环局部压缩吸收量 (1/4环50%载荷, E=0.03MPa)",
+          "dir": 1,
+          "nom_evt": 0.363,
+          "nom_mp": 0.363,
+          "tol_evt": 0.05,
+          "tol_mp": 0.04,
+          "note": "注：纯实心45A仅压0.0025mm！须采用软发泡芯(Shore 00-40/Poron类)或双微筋结构！"
+        },
+        {
+          "name": "纯平 4mm 304 钢板激光切热翘曲 (校平后, 零CNC浅铣!)",
+          "dir": -1,
+          "nom_evt": 0.15,
+          "nom_mp": 0.1,
+          "tol_evt": 0.08,
+          "tol_mp": 0.05,
+          "note": "取消0.6mm浅铣槽，省加工费与工时"
+        },
+        {
+          "name": "硅胶环模切/模压厚度偏差",
+          "dir": -1,
+          "nom_evt": 0.0,
+          "nom_mp": 0.0,
+          "tol_evt": 0.08,
+          "tol_mp": 0.05,
+          "note": ""
+        },
+        {
+          "name": "VHB 背胶厚度偏差",
+          "dir": -1,
+          "nom_evt": 0.0,
+          "nom_mp": 0.0,
+          "tol_evt": 0.05,
+          "tol_mp": 0.03,
+          "note": ""
+        }
+      ],
+      "evt": {
+        "nominal": 0.213,
+        "wc_half": 0.26,
+        "wc_min": -0.047,
+        "wc_max": 0.473,
+        "wc_status": "FAIL",
+        "rss_3s": 0.133,
+        "rss_min": 0.08,
+        "rss_max": 0.346,
+        "rss_status": "PASS",
+        "bender_1p5_half": 0.2,
+        "bender_status": "FAIL",
+        "sigma_mm": 0.0445,
+        "cpk": 1.22,
+        "yield_pct": 99.988,
+        "defect_ppm": 124.0,
+        "p_below_lsl_pct": 0.012,
+        "p_above_usl_pct": 0.0
+      },
+      "mp": {
+        "nominal": 0.263,
+        "wc_half": 0.17,
+        "wc_min": 0.093,
+        "wc_max": 0.433,
+        "wc_status": "PASS",
+        "rss_3s": 0.087,
+        "rss_min": 0.176,
+        "rss_max": 0.35,
+        "rss_status": "PASS",
+        "bender_1p5_half": 0.13,
+        "bender_status": "PASS",
+        "sigma_mm": 0.0289,
+        "cpk": 2.46,
+        "yield_pct": 100.0,
+        "defect_ppm": 0.0,
+        "p_below_lsl_pct": 0.0,
+        "p_above_usl_pct": 0.0
+      },
+      "extra": {
+        "silicone_ring_mm": {
+          "id": 74.0,
+          "od": 81.6,
+          "width": 3.8,
+          "thickness": 1.2,
+          "lip_h": 0.8,
+          "area_mm2": 928.8
+        },
+        "steel_plate_stl_g": 162.5,
+        "total_mass_stl_g": 430.0,
+        "total_weight_N": 4.22,
+        "solid_45A_uniform_comp_mm": 0.00248,
+        "foam_0p03MPa_0p8mm_core_local_comp_mm": 0.242,
+        "foam_0p03MPa_1p2mm_full_local_comp_mm": 0.363,
+        "foam_0p05MPa_1p2mm_full_local_comp_mm": 0.218,
+        "cad_tipping_pass": {
+          "effective_tip_radius_worst_mm": 37.12,
+          "max_push_90mm_N": 1.74,
+          "max_push_top_120mm_N": 1.3,
+          "worst_roll_0p8mm_push_top_N": 1.29,
+          "passes_1p65N_at_90mm": true,
+          "passes_1p30N_at_top": true
+        },
+        "cnc_milling_eliminated": "纯平激光切4mm钢板+3个沉头通孔，取消0.6mm浅槽CNC铣削（估算降本 ¥8-15/台）"
+      }
+    }
+  ],
+  "nre_estimates_rmb": {
+    "fx_note": "USD参考按 1 USD ≈ 7.25 RMB 折算",
+    "line_items": [
+      {
+        "item": "外观/结构注塑模具 (约4-5套或2套合并模仁: 前壳/后壳/颈架+转盘/底座壳/内支架)",
+        "low": 95000,
+        "mid": 145000,
+        "high": 210000
+      },
+      {
+        "item": "PMMA 光学导光环模具 (S136镜面钢 + SPI A2/微雾面蚀刻)",
+        "low": 35000,
+        "mid": 55000,
+        "high": 80000
+      },
+      {
+        "item": "4mm 304不锈钢底板治具/校平冲压模 (1k纯平激光切无模无铣削, 10k+可选级进模)",
+        "low": 3000,
+        "mid": 15000,
+        "high": 35000
+      },
+      {
+        "item": "定制 2.5D IR镀膜盖板玻璃 NRE (丝印网版/CNC切型/强化试样)",
+        "low": 6000,
+        "mid": 12000,
+        "high": 22000
+      },
+      {
+        "item": "连续硅胶防滑环/双腔Poron隔光垫模压与刀模",
+        "low": 5000,
+        "mid": 9000,
+        "high": 15000
+      },
+      {
+        "item": "彩盒/EVA内托或纸浆模塑包装刀模",
+        "low": 4000,
+        "mid": 7000,
+        "high": 12000
+      },
+      {
+        "item": "产线装配/热熔压装/ToF标定/EOL测试治具",
+        "low": 15000,
+        "mid": 22000,
+        "high": 30000
+      },
+      {
+        "item": "合规预扫与认证费 (SRRC沿用+FCC 15B+CE RED+RoHS, 高端含CCC预案)",
+        "low": 42000,
+        "mid": 50000,
+        "high": 56000
+      }
+    ],
+    "low": 205000,
+    "mid": 315000,
+    "high": 460000,
+    "amortization_per_unit": {
+      "1000": {
+        "low_rmb_per_unit": 205.0,
+        "mid_rmb_per_unit": 315.0,
+        "high_rmb_per_unit": 460.0
+      },
+      "3000": {
+        "low_rmb_per_unit": 68.33,
+        "mid_rmb_per_unit": 105.0,
+        "high_rmb_per_unit": 153.33
+      },
+      "5000": {
+        "low_rmb_per_unit": 41.0,
+        "mid_rmb_per_unit": 63.0,
+        "high_rmb_per_unit": 92.0
+      },
+      "10000": {
+        "low_rmb_per_unit": 20.5,
+        "mid_rmb_per_unit": 31.5,
+        "high_rmb_per_unit": 46.0
+      },
+      "30000": {
+        "low_rmb_per_unit": 6.83,
+        "mid_rmb_per_unit": 10.5,
+        "high_rmb_per_unit": 15.33
+      }
+    }
+  },
+  "summary_flags": {
+    "C1A_GLASS_XY": {
+      "evt_nom": 0.3,
+      "evt_wc": "FAIL",
+      "evt_rss": "PASS",
+      "evt_cpk": 1.05,
+      "mp_nom": 0.237,
+      "mp_wc": "FAIL",
+      "mp_rss": "PASS",
+      "mp_cpk": 1.67
+    },
+    "C1B_GLASS_Z_STEP": {
+      "evt_nom": 0.12,
+      "evt_wc": "FAIL",
+      "evt_rss": "FAIL",
+      "evt_cpk": 0.81,
+      "mp_nom": 0.12,
+      "mp_wc": "FAIL",
+      "mp_rss": "PASS",
+      "mp_cpk": 1.77
+    },
+    "C1C_SCREEN_CRUSH": {
+      "evt_nom": 0.5,
+      "evt_wc": "FAIL",
+      "evt_rss": "PASS",
+      "evt_cpk": 1.3,
+      "mp_nom": 0.5,
+      "mp_wc": "PASS",
+      "mp_rss": "PASS",
+      "mp_cpk": 1.92
+    },
+    "C2A_TOF_AIRGAP": {
+      "evt_nom": 0.35,
+      "evt_wc": "PASS",
+      "evt_rss": "PASS",
+      "evt_cpk": 2.24,
+      "mp_nom": 0.35,
+      "mp_wc": "PASS",
+      "mp_rss": "PASS",
+      "mp_cpk": 2.59
+    },
+    "C2B_TOF_XY_ALIGN": {
+      "evt_nom": 0.0,
+      "evt_wc": "FAIL",
+      "evt_rss": "PASS",
+      "evt_cpk": 1.83,
+      "mp_nom": 0.0,
+      "mp_wc": "PASS",
+      "mp_rss": "PASS",
+      "mp_cpk": 2.76
+    },
+    "C3_PITCH_CLEARANCE": {
+      "evt_nom": 7.348,
+      "evt_wc": "PASS",
+      "evt_rss": "PASS",
+      "evt_cpk": 5.01,
+      "mp_nom": 7.348,
+      "mp_wc": "PASS",
+      "mp_rss": "PASS",
+      "mp_cpk": 9.65
+    },
+    "C4_YAW_SLOT_WIDTH": {
+      "evt_nom": 2.59,
+      "evt_wc": "PASS",
+      "evt_rss": "PASS",
+      "evt_cpk": 2.31,
+      "mp_nom": 2.475,
+      "mp_wc": "PASS",
+      "mp_rss": "PASS",
+      "mp_cpk": 3.33
+    },
+    "C5A_SPLINE_COAX": {
+      "evt_nom": 0.0,
+      "evt_wc": "FAIL",
+      "evt_rss": "FAIL",
+      "evt_cpk": 0.89,
+      "mp_nom": 0.0,
+      "mp_wc": "FAIL",
+      "mp_rss": "PASS",
+      "mp_cpk": 1.73
+    },
+    "C5B_M2_INSERT_WALL": {
+      "evt_nom": 1.65,
+      "evt_wc": "PASS",
+      "evt_rss": "PASS",
+      "evt_cpk": 1.82,
+      "mp_nom": 1.493,
+      "mp_wc": "PASS",
+      "mp_rss": "PASS",
+      "mp_cpk": 3.34
+    },
+    "C6_USBC_POCKET_WIDTH": {
+      "evt_nom": 1.4,
+      "evt_wc": "PASS",
+      "evt_rss": "PASS",
+      "evt_cpk": 2.42,
+      "mp_nom": 1.243,
+      "mp_wc": "PASS",
+      "mp_rss": "PASS",
+      "mp_cpk": 4.28
+    },
+    "C7_BASE_FLATNESS": {
+      "evt_nom": 0.213,
+      "evt_wc": "FAIL",
+      "evt_rss": "PASS",
+      "evt_cpk": 1.22,
+      "mp_nom": 0.263,
+      "mp_wc": "PASS",
+      "mp_rss": "PASS",
+      "mp_cpk": 2.46
+    }
+  }
+}

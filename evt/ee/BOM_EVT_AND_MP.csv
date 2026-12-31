@@ -1,0 +1,35 @@
+Item_ID,Category,Part_Name,Spec_or_MPN,Qty_Per_Unit,Unit_EVT_CNY,Unit_MP1k_CNY,Unit_MP10k_CNY,MOQ_and_NRE_Note,Source_Confidence
+E01,Mainboard_IC,WiFi_BLE_MCU_Module,ESP32-S3-WROOM-1-N16R8 (16MB/8MB Octal),1,38.00,28.00,23.00,EVT零售/MP整盘代理询价,已核实LCSC单价(~$5.2-5.9)/MP估算-待询价
+E02,Display,1.75in_Round_AMOLED_Bare_Panel,CO5300 QSPI 466x466 + CST9217 Touch FPC (Φ43.76mm AA),1,145.00,95.00,72.00,裸屏无公开零售价(参考整板¥250-460);MOQ通常500-1000+,估算-待询价(最高不确定项)
+E03,Sensor,8x8_ToF_Sensor,ST VL53L5CXV0GC/1 (LGA16 6.4x3.0x1.5mm; 焊于E13窄条子板),1,52.00,28.00,22.00,EVT按LCSC 1+~$7.26;100+~$4.85(¥35),已核实LCSC单价/1k+估算-待询价
+E04,Sensor,6Axis_IMU,TDK ICM-42688-P (LGA14),1,18.00,11.00,8.50,LCSC/Mouser $2.2-5.8,已核实LCSC区间/MP估算-待询价
+E05,Sensor,Ambient_Light_Sensor,ROHM BH1750FVI-TR (WSOF6),1,3.50,1.80,1.20,常见现货,估算-待询价
+E06,Sensor,Capacitive_Touch_IC,Microchip CAP1203-1-AIA-TR (I2C 0x28; DNP S3 Touch Alt),1,6.50,3.80,2.80,含抗浮地干扰固件滤波;备选TTP223≈¥0.8,估算-待询价
+E07,Audio,I2S_ClassD_Amp,ADI MAX98357AETE+T (QFN16 3.2W@4Ω),1,20.50,12.50,9.50,Mouser 1+$2.80;备选NS4168 MP可降~¥7.5-9/台,已核实Mouser单价/MP估算-待询价
+E08,Power_Main,3V3_Sync_Buck_Stage,TPS563201/SY8089A + 2.2-3.3uH电感 + 输入输出MLCC,1,5.50,2.80,2.00,3A同步降压留足裕量,估算-待询价
+E09,Power_Main,Display_Aux_Power_1V8,AP2112K-1.8 LDO + 0Ω选通(预留DNP外置ELVDD/ELVSS及PCA9306/BSS138 I2C转换),1,4.00,2.20,1.50,若裸屏需外置PMIC另加¥4-8/台;若CST9217为1.8V须贴DNP I2C电平转换(+¥0.5-1.5),估算-待询价
+E10,Interface_Main,STS3032_HalfDuplex_Buffer,SN74AHCT1G126 + SN74LVC1G125 + PESD5V0S1BL + 阻容,1,5.50,2.50,1.70,3.3V<->5V双向缓冲+防倒灌+ESD,估算-待询价
+E11,Passives_Main,BulkCaps_Connectors_Passives,2x680uF低ESR固态聚合+4x22uF MLCC+ZIF+JST-PH6P/4P(2A/针)+JST2P+按键,1,16.50,7.80,5.70,替代JST-GH(仅1A/针);含BOOT/EN微动开关与SH1.0-6P母座,估算-待询价
+E12,Audio,20mm_Micro_Cavity_Speaker,20mm box 8Ω 1W (或4Ω 2W) 带JST2P插头,1,12.00,5.50,4.00,需确认声腔密封与F0,估算-待询价
+E13,Sensor,ToF_Mini_SubBoard_Assembly,14.0x6.2x1.0mm 2层窄条PCB+SH1.0-6P双座短排线+10uF/100nF去耦(v3.3),1,28.00,3.20,2.10,贴靠前盖板玻璃背面datum;替代20x15 EVT大方板(0干涉),估算-待询价
+B01,Base_Ring_Elec,USB_C_Input_Protection,16P卧贴USB-C+2x5.1kΩ Rd+TPS259531 eFuse(34mΩ/3.35A/OVC 5.7V)+SMBJ5.0A+USBLC6+90Ω CMC,1,15.50,7.50,4.80,v3.3用TPS259531(R_ILM=604Ω→3.35A; 钳位5.45V)替代PPTC;Mouser 1+~$1.24/100+~$0.72,已核实Mouser eFuse区间/其余估算-待询价
+B02,Base_Ring_Elec,Halo_RGB_LEDs,16x SK6812-MINI-E (或WS2812B-2020) 反向单面贴装(R=34.4mm非均匀避让),16,0.50,0.22,0.15,软限流≤450mA;PCB铣槽3.40x3.00mm;静态~16mA,估算-待询价
+B03,Base_Ring_Elec,LED_Level_Shifter_and_JST,SN74HCT1G125(置于环形板防地弹)+330Ω+100uF+JST-PH6P(EVT)/4P(MP),1,3.80,1.70,1.20,确保5V域VIH≥3.5V裕量;2A/针连接器,估算-待询价
+M01,Actuator,Serial_Bus_Servo_STS3032,Feetech STS3032 (ST-3032-C001) 单轴铝壳金属齿 25T舵盘,2,120.00,85.00,70.00,公开零售约¥110-160/只;MP为OEM估算,已核实零售区间/MP估算-待询价
+M02,Harness,Mixed_Gauge_ThinWall_Harness,薄壁硅胶/ETFE(26AWG≤1.2/30AWG≤0.8mm)~200mm;EVT 6芯JST-PH6P(OD≤3.4)/MP 4芯纯供电,1,22.00,5.50,4.00,v3.3拆分:MP去USB D+/D-消EMI并缩OD至2.4-2.8mm;严禁厚壁航模线,估算-待询价
+M03,Touch_Pad,Top_Copper_Foil_Electrode,定制背胶覆铜片/单面FPC电极(含屏蔽环与引线),1,4.00,1.20,0.80,贴合顶壳内壁,估算-待询价
+M04,Accessory,Braided_USBC_Cable_1p2m_20AWG,1.2m低阻20AWG编织USB-C 3A线(往返铜阻≤0.080Ω/开尔文≤0.095Ω),1,20.00,9.00,6.80,v3.3升20AWG并缩至1.2m保障V_HEAD≥4.54V;默认不含AC头,估算-待询价
+P01,PCB_PCBA,Mainboard_PCB_4L,52x52mm 4层FR-4 1.6mm ENIG沉金,1,65.00,6.50,4.20,EVT含工程费/拼版分摊至3台,估算-待询价
+P02,PCB_PCBA,Ring_PCB_2L,ODΦ76.4/IDΦ46.0mm环形2层FR-4 1.6mm(单面SMT+16铣槽3.4x3.0mm),1,35.00,3.80,2.50,避让R34 3xΦ7.4铜皮禁布区,估算-待询价
+P03,PCB_PCBA,PCBA_SMT_Stencil_Setup,双板钢网+贴片加工+插件后焊(分摊),1,160.00,13.50,8.50,EVT钢网+开机费分摊至3台(MP含AOI),估算-待询价
+S01,Mechanical,Plastic_Enclosures_Set,前壳/后壳/U型颈/Yaw转盘/底座壳(Φ82x34)+R≥6mm喇叭口护圈(~70g PC/ABS),1,185.00,19.50,14.50,v3.3底径扩至Φ82且含护线圈/包边定位唇;EVT为SLA/MJF,估算-待询价
+S02,Tooling_Amort,Injection_Mold_Amortization,外壳+PMMA导光环注塑硬模(暂估¥180k按产量摊销;dfm区间¥130k-290k),1,0.00,180.00,18.00,EVT免模;不乘良率损耗;1k快模¥80k可降至¥80/台,估算-待询价(基准对齐dfm ¥200k含模仁差异±20k)
+S03,Optics_Glass,Front_Cover_Glass_IR_AR,55.6x55.6x1.2mm(R5)深黑丝印+8.5x5.0mm 940nm IR-pass+AR膜+OCA,1,110.00,26.00,16.00,EVT可用黑亚克力裸槽省成本;MP含网版NRE~¥12k,估算-待询价
+S04,Optics_Glass,Optical_Crosstalk_Foam_Gasket,VL53L5CX双腔哑黑Poron垫(10.2x5.2mm; 自由2.2/压紧1.9mm; 0.8mm隔墙)+屏幕缓冲,1,8.00,1.80,1.00,对齐#65贴靠盖板 datum 方案,估算-待询价
+S05,Mechanical,Acrylic_Light_Guide_Ring,ODΦ81.2/IDΦ56.0x4.2mm乳白磨砂亚克力/PC导光环(含3xΦ6.8孔),1,36.00,8.80,5.20,v3.3对齐#65底径Φ82;EVT CNC机加/MP注塑,估算-待询价
+S06,Mechanical,Stainless_Steel_Base_Plate,Φ81.6x4.0mm纯平激光切304不锈钢底板(仅3xM2.5沉头通孔; 无浅槽CNC铣削),1,42.00,12.50,9.00,v3.3取消0.6mm浅铣降本(~20%);实测STL净重162.5g(20.70cm³),估算-待询价
+S07,Mechanical,Fasteners_Inserts_Bearings,M2热熔铜螺母+M2/M2.5不锈钢螺钉+6706薄壁轴承(30x37x4mm),1,18.00,4.80,3.20,含R≥6mm软硅胶护线圈/防滑垫配件,估算-待询价
+S08,Mechanical,Silicone_Foot_Ring_VHB,连续柔顺硅胶防滑环(R37.0..40.8mm; 宽3.8mm; 厚1.2mm)+VHB背胶+外包边,1,14.00,3.80,2.40,v3.3替代3点小脚垫;实测最坏倾覆@90mm=1.74N/@120mm=1.31N(PASS),估算-待询价
+L01,Pack_Labor,Packaging_and_Manual,彩盒/模塑纸浆内托/快速指南(含保修卡),1,12.00,16.00,10.50,EVT简装珍珠棉防损盒;MP含刀模彩盒,估算-待询价
+L02,Pack_Labor,Assembly_Flash_Cal_Test,组装+烧录+VL53L5CX串扰校准+VHB环贴装+老化EOL测试,1,90.00,22.00,15.00,EVT按1.5h手工装配计;MP产线节拍计,估算-待询价
+L03,Pack_Labor,Inbound_Freight_Logistics,器件/外协国内运费分摊(不含出口关税),1,45.00,6.50,4.00,EVT分摊多供应商顺丰样品费;报废件仍发生故保留在损耗基数,估算-待询价

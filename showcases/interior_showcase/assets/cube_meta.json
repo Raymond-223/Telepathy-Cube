@@ -1,0 +1,63 @@
+{
+  "sourceBlend": "../../../evt/cad/evt_assembly.blend",
+  "frontDirectionThree": [
+    0,
+    0,
+    1
+  ],
+  "totalHeightM": 0.12,
+  "baseOuterRadiusM": 0.041,
+  "pitchPivotM": [
+    0.0,
+    0.048,
+    -0.008
+  ],
+  "yawLimitsDeg": [
+    -60.0,
+    60.0
+  ],
+  "pitchLimitsDeg": [
+    -10.0,
+    22.0
+  ],
+  "parts": [
+    "01_head_front_shell",
+    "02_head_rear_shell",
+    "03_neck_u_bracket",
+    "04_yaw_turntable",
+    "05_base_shell",
+    "06_acrylic_halo_ring",
+    "07_base_steel_plate",
+    "08_display_retainer_175",
+    "09_silicone_foot_ring",
+    "10_tof_poron_gasket",
+    "PART_AMOLED_175",
+    "PART_BH1750",
+    "PART_Bearing_6706",
+    "PART_CoverGlass",
+    "PART_ESP32S3_Can",
+    "PART_FPC_Envelope",
+    "PART_Harness_6Core",
+    "PART_M2_Insert_0",
+    "PART_M2_Insert_1",
+    "PART_M2_Insert_2",
+    "PART_M2_Insert_3",
+    "PART_Mainboard_RearEnv",
+    "PART_Mainboard_S3",
+    "PART_PitchHorn",
+    "PART_PitchServo_STS3032",
+    "PART_RingPCB",
+    "PART_ScreenCanvas",
+    "PART_Speaker_20mm",
+    "PART_TopCopperPad",
+    "PART_USBC_Receptacle",
+    "PART_VL53L5CX_Board",
+    "PART_VL53L5CX_Chip",
+    "PART_VL53L5CX_SH10",
+    "PART_YawHorn",
+    "PART_YawServo_STS3032",
+    "VIS_Mainboard_Components",
+    "VIS_Ring_16_LEDs",
+    "VIS_Speaker_Cone"
+  ]
+}
